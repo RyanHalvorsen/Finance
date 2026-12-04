@@ -254,7 +254,7 @@ background:linear-gradient(90deg,color-mix(in srgb,var(--up) 70%,transparent),co
 </style></head>
 <body class="midnight">
 <div class="switch"><button data-t="midnight">Midnight</button><button data-t="terminal">Terminal</button><button data-t="graphite">Graphite</button></div>
-<div class="nav"><button data-p="p1">1 &middot; Outlook</button><button data-p="p2">2 &middot; Analyst calls</button><button data-p="p3">3 &middot; Options</button><button data-p="p4">4 &middot; Rates</button><button data-p="p5">5 &middot; Options desk</button><button data-p="p6">6 &middot; Sectors</button><button data-p="p7">7 &middot; Watchlist</button><button data-p="p8">8 &middot; YouTubers</button></div>
+<div class="nav"><button data-p="p1">1 &middot; Outlook</button><button data-p="p2">2 &middot; Analyst calls</button><button data-p="p3">3 &middot; Options</button><button data-p="p4">4 &middot; Rates</button><button data-p="p5">5 &middot; Options desk</button><button data-p="p6">6 &middot; Sectors</button><button data-p="p7">7 &middot; Watchlist</button><button data-p="p8">8 &middot; Traders</button><button data-p="p9">9 &middot; Long-term</button></div>
 <div class="slide on" id="p1">
   <div class="hdr">
     <div>
@@ -1671,6 +1671,7 @@ const sp=K.ai.m1-K.defensives.m1,k1=q('p6k1');k1.textContent=f1(sp)+' pts';k1.cl
 #p8 .conf{margin-top:auto;font-size:11.5px;color:var(--muted)}
 #p8 .yt{flex:1;margin-bottom:10px}#p8 .chips .chip{display:inline-block;width:auto;min-width:0;flex:0 0 auto;text-align:left}#p8 .take p{font-size:14px}
 #p8 .yc{gap:12px}#p8 .vid{font-size:15px;line-height:1.42}#p8 .moves{font-size:14.5px;line-height:1.45}#p8 .yc h4{font-size:12.5px}#p8 .conf{font-size:12px}
+#p8 .yh{gap:12px}#p8 .yh h3{flex:1}#p8 .av{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:0 0 52px;border:2px solid var(--line);background:var(--panel2)}
 </style>
 <div class="slide" id="p8">
   <div class="hdr">
@@ -1681,7 +1682,7 @@ const sp=K.ai.m1-K.defensives.m1,k1=q('p6k1');k1.textContent=f1(sp)+' pts';k1.cl
   </div>
   <div class="yt">
     <div class="yc">
-      <div class="yh"><h3>Stock Moe<small>Moe Ansari &middot; 2 new videos Thu Dec 3</small></h3><span class="mood m-bull">Bullish</span></div>
+      <div class="yh"><img class="av" src="https://yt3.googleusercontent.com/nzbIk5e61jjWuKkIIY8qfi9YJmrXvD7uYTY4EkLccYmfr0pZqAGBcqnaOvEx_TCVvP8RUhEvyIw=s176-c-k-c0x00ffffff-no-rj" alt="" referrerpolicy="no-referrer"><h3>Stock Moe<small>Moe Ansari &middot; 2 new videos Thu Dec 3</small></h3><span class="mood m-bull">Bullish</span></div>
       <div class="gauge"><i style="left:82%"></i></div><div class="gl"><span>Bearish</span><span>Bullish</span></div>
       <h4>Latest videos</h4>
       <div class="vid"><em>Dec 3 PM</em><b>&ldquo;URGENT: Crypto crashing! You need to see this&rdquo;</b>: a same-day crypto alert. The description is a recycled XRP template, so his actual take is unknown.</div>
@@ -1694,7 +1695,7 @@ const sp=K.ai.m1-K.defensives.m1,k1=q('p6k1');k1.textContent=f1(sp)+' pts';k1.cl
       <div class="conf">Confidence: medium for GOOGL (full description and chapters); low for the crypto video (title only). No transcripts: the headless run can&rsquo;t read them.</div>
     </div>
     <div class="yc">
-      <div class="yh"><h3>Financial Education<small>Jeremy Lefebvre &middot; 1 new video Thu eve</small></h3><span class="mood m-bull">Bullish</span></div>
+      <div class="yh"><img class="av" src="https://yt3.googleusercontent.com/-WVSshxJrXObjmEVHsy-eTWgfX_oNT1iFyBDiDzgXjJXTrZFas98K9cIogV0r50ILADxiG7wSQ=s176-c-k-c0x00ffffff-no-rj" alt="" referrerpolicy="no-referrer"><h3>Financial Education<small>Jeremy Lefebvre &middot; 1 new video Thu eve</small></h3><span class="mood m-bull">Bullish</span></div>
       <div class="gauge"><i style="left:75%"></i></div><div class="gl"><span>Bearish</span><span>Bullish</span></div>
       <h4>Latest videos</h4>
       <div class="vid"><em>Dec 3 eve</em><b>&ldquo;This 1 Stock is BOOMING&rdquo;</b>: a single-stock pick; the title doesn&rsquo;t name it and the description is just links.</div>
@@ -1709,7 +1710,7 @@ const sp=K.ai.m1-K.defensives.m1,k1=q('p6k1');k1.textContent=f1(sp)+' pts';k1.cl
       <div class="conf">Confidence: low this week (titles only, link-only descriptions, no transcripts in a headless run); high for Nov 25 (transcript, earlier run).</div>
     </div>
     <div class="yc">
-      <div class="yh"><h3>Tom Sosnoff<small>@MoreTomSosnoff clips &middot; 15+ new clips Thu&ndash;Fri AM (titles)</small></h3><span class="mood m-neu">Mixed</span></div>
+      <div class="yh"><img class="av" src="https://yt3.googleusercontent.com/wRpyhQLxuuEu6I3j2PTBm5g-bUJIf8nuKEsAkKkr45IZn2km7qiSElR9lPMSWwsEvDrnnm2ZTg=s176-c-k-c0x00ffffff-no-rj" alt="" referrerpolicy="no-referrer"><h3>Tom Sosnoff<small>@MoreTomSosnoff clips &middot; 15+ new clips Thu&ndash;Fri AM (titles)</small></h3><span class="mood m-neu">Mixed</span></div>
       <div class="gauge"><i style="left:48%"></i></div><div class="gl"><span>Bearish</span><span>Bullish</span></div>
       <h4>Latest clips</h4>
       <div class="vid"><em>Dec 3</em><b>&ldquo;I just sold puts in this quantum stock&rdquo;</b>: a new bullish-leaning options trade; the ticker isn&rsquo;t in the title.</div>
@@ -1726,6 +1727,87 @@ const sp=K.ai.m1-K.defensives.m1,k1=q('p6k1');k1.textContent=f1(sp)+' pts';k1.cl
   <div class="foot"><span>AI summaries of public videos; "moves" = only trades they said they made (in the video or its description). Opinions are theirs, not advice.</span><span>General information, not financial advice.</span></div>
 </div>
 
+
+<style>
+
+/* ---------- PAGE 9: LONG-TERM VOICES (scoped to #p9) ---------- */
+#p9 .up{color:var(--up)}#p9 .dn{color:var(--down)}#p9 .wn{color:var(--warn)}#p9 .mu{color:var(--muted)}
+#p9 .yt{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;min-height:0}
+#p9 .yc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-height:0}
+#p9 .yh{display:flex;justify-content:space-between;align-items:center}
+#p9 .yh h3{font-size:22px}
+#p9 .yh small{display:block;color:var(--muted);font-size:12.5px;font-weight:400}
+#p9 .mood{font-size:13px;font-weight:800;letter-spacing:1px;text-transform:uppercase;border-radius:999px;padding:4px 12px}
+#p9 .m-bull{background:color-mix(in srgb,var(--up) 18%,transparent);color:var(--up)}
+#p9 .m-neu{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+#p9 .m-bear{background:color-mix(in srgb,var(--down) 18%,transparent);color:var(--down)}
+#p9 .gauge{position:relative;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--down),var(--warn) 50%,var(--up))}
+#p9 .gauge i{position:absolute;top:-5px;width:5px;height:20px;margin-left:-2px;border-radius:3px;background:var(--text);box-shadow:0 0 0 2px var(--panel)}
+#p9 .gl{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-top:-4px}
+#p9 .yc h4{font-size:12px;text-transform:uppercase;letter-spacing:.7px;color:var(--accent);margin-top:2px}
+#p9 .vid{font-size:13.5px;line-height:1.38;color:var(--soft)}
+#p9 .vid b{color:var(--text)}
+#p9 .vid em{font-style:normal;color:var(--muted);font-variant-numeric:tabular-nums;margin-right:4px}
+#p9 .chips{display:flex;flex-wrap:wrap;gap:6px}
+#p9 .chip{font-size:13px;font-weight:700;border-radius:8px;padding:3px 9px;background:var(--panel2);border:1px solid var(--line)}
+#p9 .chip.g{color:var(--up);border-color:color-mix(in srgb,var(--up) 40%,transparent)}
+#p9 .chip.r{color:var(--down);border-color:color-mix(in srgb,var(--down) 40%,transparent)}
+#p9 .moves{font-size:13.5px;line-height:1.4;color:var(--soft);background:var(--panel2);border-radius:10px;padding:8px 12px;border:1px solid var(--line)}
+#p9 .moves b{color:var(--text)}#p9 .moves b.up{color:var(--up)}#p9 .moves b.dn{color:var(--down)}#p9 .moves b.wn{color:var(--warn)}
+#p9 .conf{margin-top:auto;font-size:11.5px;color:var(--muted)}
+#p9 .yt{flex:1;margin-bottom:10px}#p9 .chips .chip{display:inline-block;width:auto;min-width:0;flex:0 0 auto;text-align:left}#p9 .take p{font-size:14px}
+#p9 .yc{gap:12px}#p9 .vid{font-size:15px;line-height:1.42}#p9 .moves{font-size:14.5px;line-height:1.45}#p9 .yc h4{font-size:12.5px}#p9 .conf{font-size:12px}
+#p9 .yh{gap:12px}#p9 .yh h3{flex:1}#p9 .av{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:0 0 52px;border:2px solid var(--line);background:var(--panel2)}
+
+#p9 .yt{grid-template-columns:repeat(5,1fr);gap:10px}#p9 .yc{padding:12px 13px;gap:7px}#p9 .yh h3{font-size:17px;line-height:1.15}#p9 .yh small{font-size:11px}#p9 .av{width:46px;height:46px;flex-basis:46px}#p9 .mood{font-size:10.5px;padding:3px 8px;white-space:nowrap}#p9 .vid{font-size:12.3px;line-height:1.34}#p9 .view{font-size:12.6px;line-height:1.38;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:7px 10px}#p9 .yh{flex-wrap:wrap}
+</style>
+<div class="slide" id="p9">
+  <div class="hdr">
+    <div>
+      <div class="eyebrow">Daily Market Outlook &middot; Page 9 &middot; Long-term voices &middot; as of Dec 4, 2026 &middot; titles, descriptions and one transcript</div>
+      <h1>The long-term crowd: <span>AI is real, the price is the risk</span></h1>
+    </div>
+  </div>
+  <div class="yt">
+    <div class="yc">
+      <div class="yh"><img class="av" src="https://yt3.googleusercontent.com/K8ArKyY9V68hNXTvV9Tbzg2WMgOyH48-T7QmkV4Sct68oETra0imiCpwbNqrC5Bp_k3nXrxI=s176-c-k-c0x00ffffff-no-rj" alt="" referrerpolicy="no-referrer"><h3>Steve Eisman<small>The Real Eisman Playbook &middot; &ldquo;The Big Short&rdquo;</small></h3><span class="mood m-neu">Cautious</span></div>
+      <div class="gauge"><i style="left:40%"></i></div><div class="gl"><span>Bearish</span><span>Bullish</span></div>
+      <h4>Latest</h4><div class="vid"><em>Dec 3</em><b>&ldquo;The Whole Market Is Betting on One Story Again&rdquo;</b>: AI growth is the one narrative holding the market up</div><div class="vid"><em>Dec 3</em><b>&ldquo;Could State Moratoriums Halt the AI Boom?&rdquo;</b>: Evercore&rsquo;s Sarah Bianchi expects more investigations; midterms could slow data-center builds</div><div class="vid"><em>Dec 2</em><b>&ldquo;How to Invest for 2027&rdquo;</b>: little room for error: 3.7% inflation, Fed hiking, consumers saving &lt;4%</div>
+      <h4>Key view</h4><div class="view">AI is real, but overbuilding and Nvidia&rsquo;s &ldquo;circular financing&rdquo; are the risk. For most people: SPY (+ some QQQ), buy monthly, don&rsquo;t time it. Owns Moody&rsquo;s; shorted FICO in 2026.</div>
+      <div class="conf">Confidence: high for Dec 2 (transcript); others from descriptions.</div>
+    </div>
+    <div class="yc">
+      <div class="yh"><img class="av" src="https://yt3.googleusercontent.com/ytc/AIdro_nLeDwg82IPX-atK3fzEvmAgDRHElrHDfVyTs-6kB_ihg=s176-c-k-c0x00ffffff-no-rj" alt="" referrerpolicy="no-referrer"><h3>Aswath Damodaran<small>NYU valuation professor</small></h3><span class="mood m-neu">Valuation-first</span></div>
+      <div class="gauge"><i style="left:45%"></i></div><div class="gl"><span>Bearish</span><span>Bullish</span></div>
+      <h4>Latest</h4><div class="vid"><em>Nov 19</em><b>&ldquo;Nvidia faces a Jensen Test&rdquo;</b>: prices the key-person risk of one CEO</div><div class="vid"><em>Nov 19</em><b>&ldquo;An Anthropic IPO update&rdquo;</b>: re-valued after the midterms (more AI/data-center limits) and Nvidia&rsquo;s CEO problem</div><div class="vid"><em>Nov 9</em><b>&ldquo;Deconstructing the AI Trade&rdquo;</b>: split AI builders from AI users; stop buying everything &ldquo;AI&rdquo;</div>
+      <h4>Key view</h4><div class="view">Not all AI stocks are the same bet. Value each company on its own cash flows; key-person and political risk belong in the price.</div>
+      <div class="conf">Confidence: medium (video descriptions). Posts ~2&ndash;4 a month.</div>
+    </div>
+    <div class="yc">
+      <div class="yh"><img class="av" src="https://yt3.googleusercontent.com/Q9La9g5drY7i94tdJrwo3gqaeFGDU7FI1o4-yTgAon1tYJ9Xgka-lREKzQic3UrW-afzm81w=s176-c-k-c0x00ffffff-no-rj" alt="" referrerpolicy="no-referrer"><h3>Ben Felix<small>PWL Capital &middot; Rational Reminder</small></h3><span class="mood m-bull">Stay the course</span></div>
+      <div class="gauge"><i style="left:62%"></i></div><div class="gl"><span>Bearish</span><span>Bullish</span></div>
+      <h4>Latest</h4><div class="vid"><em>Dec 1</em><b>&ldquo;Why Past Returns Don&rsquo;t Predict the Next Decade&rdquo;</b></div><div class="vid"><em>Nov 26</em><b>&ldquo;Is CAPE Overstating US Valuations?&rdquo;</b>: podcast</div><div class="vid"><em>Oct 18</em><b>&ldquo;Breaking Down My Investment Portfolio&rdquo;</b>: one global equity fund, home, extra cash</div>
+      <h4>Key view</h4><div class="view">Own the whole global market cheaply and ignore narratives. Expect lower future returns after strong years, but don&rsquo;t try to time it.</div>
+      <div class="conf">Confidence: medium (titles and descriptions). Evidence-based; no stock picks.</div>
+    </div>
+    <div class="yc">
+      <div class="yh"><img class="av" src="https://yt3.googleusercontent.com/cq4tU8wKdp_Y7yZIBxwAsSzecE-3VYDLkRXGo08-FuFwP_fwl7aMDTWY-_OEWGSw5iWDu-S29w=s176-c-k-c0x00ffffff-no-rj" alt="" referrerpolicy="no-referrer"><h3>Patrick Boyle<small>Ex-hedge fund manager, finance professor</small></h3><span class="mood m-bear">Skeptical</span></div>
+      <div class="gauge"><i style="left:35%"></i></div><div class="gl"><span>Bearish</span><span>Bullish</span></div>
+      <h4>Latest</h4><div class="vid"><em>Nov 28</em><b>&ldquo;We May Have Just Nationalized Nvidia&rdquo;</b>: Huang back 11 days after resigning, after &ldquo;input&rdquo; from senior US officials</div><div class="vid"><em>Nov 21</em><b>&ldquo;Why Spend $1 Billion on GTA 6?&rdquo;</b>: the economics of the launch</div><div class="vid"><em>Nov 15</em><b>&ldquo;Nvidia Had No Plan B&rdquo;</b>: key-person risk and chip-smuggling allegations</div>
+      <h4>Key view</h4><div class="view">Governance and politics are now part of the Nvidia investment case. Skeptical of the hype, not of markets.</div>
+      <div class="conf">Confidence: medium (descriptions). Dry, analytical; no trades disclosed.</div>
+    </div>
+    <div class="yc">
+      <div class="yh"><img class="av" src="https://yt3.googleusercontent.com/ytc/AIdro_lP44aDeBvzShX0gPVRsL9UYY7_VlGf0CG0I9PDaHib0Vw=s176-c-k-c0x00ffffff-no-rj" alt="" referrerpolicy="no-referrer"><h3>The Plain Bagel<small>Richard Coffin, CFA</small></h3><span class="mood m-neu">Calm</span></div>
+      <div class="gauge"><i style="left:55%"></i></div><div class="gl"><span>Bearish</span><span>Bullish</span></div>
+      <h4>Latest</h4><div class="vid"><em>Nov 27</em><b>&ldquo;Let&rsquo;s Talk About the Tech Sell-Off&rdquo;</b>: Nvidia/Huang, midterms, macro, AI anxieties, what to consider</div><div class="vid"><em>Oct 28</em><b>&ldquo;The Numbers Behind Anthropic&rdquo;</b>: walks the IPO prospectus, including off-balance-sheet commitments and risks</div>
+      <h4>Key view</h4><div class="view">Explains what happened and why, without hype or picks. Correction-level drops are normal; check valuations before reacting.</div>
+      <div class="conf">Confidence: medium (descriptions). Note: Claude is made by Anthropic.</div>
+    </div>
+  </div>
+  <div class="take"><p><b>Bottom line:</b> unlike the dip-buyers on page 8, these five focus on valuation and process. The common thread: AI is real but priced for perfection, Nvidia now carries key-person and political risk, and the steadiest approach is diversified index funds bought on a schedule.</p></div>
+  <div class="foot"><span>AI summaries of public videos (titles and descriptions unless noted). Opinions are theirs, not advice.</span><span>General information, not financial advice.</span></div>
+</div>
 
 <script>
 function fit(){const s=Math.min(innerWidth/1640,innerHeight/940);document.querySelectorAll('.slide').forEach(d=>d.style.transform='scale('+s+')');}
