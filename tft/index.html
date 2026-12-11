@@ -10,8 +10,8 @@
 :root{
   --bg:#0b0d14; --card:#121522; --card2:#171b2b; --well:#0f1220; --line:#21263a; --line2:#2c3350;
   --text:#e8eaf2; --dim:#9097ae; --faint:#5d6380; --accent:#8aa4ff; --gold:#f2c14e; --goldbg:#2a2210;
-  --S:#ff6b6b; --A:#ffad4d; --B:#f2dc5d; --C:#7ee081;
-  --c1:#8c96a3; --c2:#27b36a; --c3:#2f86d6; --c4:#a855e8; --c5:#eda725;
+  --S:#ff6b6b; --A:#ffad4d; --B:#f2dc5d; --C:#7ee081; --X:#9aa3c0;
+  --c1:#8c96a3; --c2:#27b36a; --c3:#2f86d6; --c4:#a855e8; --c5:#eda725;--c7:#ff5fa2;
   --good:#6fdc8c; --bad:#ff8686;
 }
 *{box-sizing:border-box}
@@ -22,13 +22,17 @@ button{font:inherit}
 /* top bar */
 .top{padding:9px 10px 7px;border-bottom:1px solid var(--line);background:#0e111b}
 .tools{display:flex;gap:5px;align-items:center}
-.search{flex:1;position:relative}
+.search{flex:1;min-width:0;position:relative}
 .search input{width:100%;background:var(--well);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 9px 6px 27px;font-size:12.5px;outline:none}
 .search input:focus{border-color:#3b4a85}
 .search svg{position:absolute;left:9px;top:50%;transform:translateY(-50%);width:12px;height:12px;stroke:var(--faint)}
 .ib{width:29px;height:29px;display:grid;place-items:center;background:var(--well);border:1px solid var(--line);color:var(--dim);border-radius:8px;cursor:pointer;font-size:13px;padding:0}
 .ib:hover{color:var(--text);border-color:var(--line2)}
 .ib.on{color:var(--gold);border-color:#5e4b1c;background:var(--goldbg)}
+.src{display:flex;background:var(--well);border:1px solid var(--line);border-radius:8px;padding:2px;flex:none;height:29px}
+.src span{padding:0 6px;display:grid;place-items:center;font-size:11px;color:var(--dim);border-radius:6px;cursor:pointer}
+.src span:hover{color:var(--text)}
+.src span.on{background:var(--card2);color:var(--accent);box-shadow:0 0 0 1px #34428a}
 .meta{margin-top:6px;color:var(--faint);font-size:10.5px;display:flex;gap:6px}
 .meta .dot{opacity:.5}
 .meta .help{margin-left:auto;cursor:help}
@@ -121,18 +125,88 @@ main{height:calc(100% - 70px);overflow-y:auto;padding:8px 8px 24px}
 .compact .u{width:30px;height:30px;border-radius:7px}
 .compact .units{padding-top:7px}
 .focus .card:not(.open){display:none}
+.academy .rbtn{display:none}
+.tip{font-size:11.5px;color:var(--dim);margin-bottom:6px;user-select:text}
+.tip b{color:var(--text);font-weight:600}
+a.glink{display:block;text-align:center;margin-top:12px;padding:6px;border:1px solid var(--line2);border-radius:8px;color:var(--accent);text-decoration:none;font-size:11.5px}
+a.glink:hover{border-color:#34428a;background:var(--card2)}
+.tag.lock{color:var(--gold)}
+
+/* views: Comps | Augments | Items */
+body{display:flex;flex-direction:column}
+.views{display:flex;gap:2px;margin-bottom:6px;background:var(--well);border:1px solid var(--line);border-radius:8px;padding:2px}
+.views span{flex:1;text-align:center;padding:3px 0;font-size:11.5px;color:var(--dim);border-radius:6px;cursor:pointer}
+.views span:hover{color:var(--text)}
+.views span.on{background:var(--card2);color:var(--text);box-shadow:0 0 0 1px var(--line2);font-weight:600}
+.v-augs #src,.v-augs #bPinned,.v-augs #bFocus,.v-items #src,.v-items #bPinned,.v-items #bFocus{display:none}
+.filters{display:none;gap:4px;flex-wrap:wrap;margin-top:6px}
+.v-augs .filters,.v-items .filters{display:flex}
+.filters select{background:var(--well);border:1px solid var(--line);color:var(--text);border-radius:7px;font:inherit;font-size:11px;padding:3px 2px;outline:none;flex:1;min-width:0;cursor:pointer}
+.filters select:hover{border-color:var(--line2)}
+.filters select.set{border-color:#34428a;color:var(--accent)}
+.fchips{display:flex;gap:3px;flex-wrap:wrap;width:100%}
+.fchip{font-size:10.5px;color:var(--dim);background:var(--well);border:1px solid var(--line);border-radius:10px;padding:1px 7px;cursor:pointer;white-space:nowrap}
+.fchip:hover{color:var(--text)}
+.fchip.on{color:var(--accent);border-color:#34428a;background:var(--card2)}
+main{flex:1;min-height:0;height:auto}
+/* tier tables */
+.tbl{width:100%;border-collapse:collapse;font-size:12px}
+.tbl th{position:sticky;top:-8px;background:var(--bg);color:var(--faint);font-weight:600;font-size:10px;text-transform:uppercase;letter-spacing:.5px;padding:4px 3px 5px;text-align:right;cursor:pointer;white-space:nowrap;z-index:1}
+.tbl th:hover{color:var(--text)}
+.tbl th.on{color:var(--accent)}
+.tbl th.l{text-align:left}
+.tbl td{padding:3px;border-top:1px solid #181c2c;text-align:right;font-variant-numeric:tabular-nums;color:var(--dim);white-space:nowrap}
+.tbl td.l{text-align:left;color:var(--text);white-space:normal}
+.tbl tr:hover td{background:#121522}
+.tbl td b{color:var(--text);font-weight:600}
+.nm{display:flex;align-items:center;gap:6px;min-width:0}
+.nm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nm small{display:block;color:var(--faint);font-size:10px}
+.ic{width:26px;height:26px;border-radius:5px;background:#111 center/cover;border:1px solid #000;flex:none}
+.ic.Silver{box-shadow:0 0 0 1.5px #9aa7b8} .ic.Gold{box-shadow:0 0 0 1.5px #d9a740} .ic.Prismatic{box-shadow:0 0 0 1.5px #c39bff}
+.tb{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:5px;font-weight:800;font-size:11px;color:#14141a}
+.tbl .tierhead td{background:transparent;padding:8px 3px 3px;border-top:none;text-align:left;color:var(--faint);font-size:10px;text-transform:uppercase;letter-spacing:.8px}
+.rar{font-size:10.5px} .rar.Silver{color:#aab6c6} .rar.Gold{color:#e8b54d} .rar.Prismatic{color:#c9a5ff}
+.compact .tbl td{padding:1px 3px} .compact .ic{width:20px;height:20px} .compact .nm small{display:none}
+
+/* BIS view (tftacademy.com/tierlist/bis) */
+.k7{--k:var(--c7)}
+.v-bis #src,.v-bis #bPinned,.v-bis #bFocus{display:none}
+.v-bis .filters{display:flex}
+.bish{display:flex;align-items:center;gap:6px;padding:8px 2px 3px;color:var(--faint);font-size:10px;text-transform:uppercase;letter-spacing:.8px}
+.bish i{width:9px;height:9px;border-radius:2px;background:var(--k)}
+.bish small{margin-left:auto;text-transform:none;letter-spacing:0}
+.br{display:flex;align-items:center;gap:7px;padding:4px 3px;border-top:1px solid #181c2c}
+.br:hover{background:#121522}
+.br .bc{width:36px;height:36px;border-radius:8px;border:2px solid var(--k);background:#1d2030 center/cover no-repeat;flex:none}
+.br .bn{flex:1;min-width:0;font-size:12.5px;line-height:1.25}
+.br .bn small{display:block;color:var(--faint);font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.br .bi{display:flex;gap:3px;flex:none}
+.br .bi .item{width:28px;height:28px}
+.br .ba{display:flex;flex-wrap:wrap;gap:2px;width:100%;padding:2px 0 0 43px}
+.br .ba .item{width:18px;height:18px;opacity:.75;border-radius:4px}
+.br .ba span{font-size:9.5px;color:var(--faint);margin-right:3px;align-self:center}
+.br{flex-wrap:wrap}
+.bisgrid{display:flex;flex-wrap:wrap;gap:6px 5px;padding:2px 0 4px}
+.bt{width:50px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.bt .bc{width:44px;height:44px;border-radius:8px;border:2px solid var(--k);background:#1d2030 center/cover no-repeat}
+.bt .bi{display:flex;gap:1px}
+.bt .bi .item{width:16px;height:16px;border-radius:3px}
 </style>
 </head>
 <body>
 <div class="top">
+  <div class="views" id="views"><span data-view="comps">Comps</span><span data-view="augs">Augments</span><span data-view="items">Items</span><span data-view="bis">BIS</span></div>
   <div class="tools">
-    <div class="search"><svg viewBox="0 0 16 16" fill="none" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg><input id="q" placeholder="Unit, trait or comp" spellcheck="false"></div>
+    <div class="src" id="src" title="Data source"><span data-src="meta">MetaTFT</span><span data-src="academy">Academy</span></div>
+    <div class="search"><svg viewBox="0 0 16 16" fill="none" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg><input id="q" placeholder="Search" spellcheck="false"></div>
     <button class="ib" id="bPinned" title="Pinned only">★</button>
     <button class="ib" id="bFocus" title="Focus: only the open comp">◎</button>
     <button class="ib" id="bCompact" title="Compact rows">☰</button>
-    <button class="ib" id="bRefresh" title="Refresh from MetaTFT">⟳</button>
+    <button class="ib" id="bRefresh" title="Refresh">⟳</button>
   </div>
-  <div class="meta"><span id="meta">loading…</span><span class="help" title="Click a comp for its breakdown&#10;Route ▾ shows the levelling route&#10;☆ pins a comp to the top&#10;Esc clears&#10;Data: MetaTFT (not affiliated)">?</span></div>
+  <div class="filters" id="filters"></div>
+  <div class="meta"><span id="meta">loading…</span><span class="help" title="Click a comp for its breakdown&#10;Route ▾ shows the levelling route&#10;☆ pins a comp to the top&#10;Esc clears&#10;Augments / Items: MetaTFT tier lists, click a column to sort&#10;BIS: TFT Academy best-in-slot items per champion (small icons = alternatives)&#10;Data: MetaTFT or TFT Academy, switch top left (not affiliated with either)">?</span></div>
 </div>
 <main id="list"></main>
 <script>
@@ -146,7 +220,7 @@ async function fetchJSON(url, key, maxAgeMs, force){
   const hit = _mem[key];
   if (!force && hit && Date.now() - hit.t < maxAgeMs) return hit.d;
   const r = await fetch(url, {cache: force ? 'reload' : 'default'});
-  if (!r.ok) { if (hit) return hit.d; throw new Error('MetaTFT returned ' + r.status); }
+  if (!r.ok) { if (hit) return hit.d; throw new Error((url.includes('tftacademy') ? 'Academy' : 'MetaTFT') + ' returned ' + r.status); }
   const d = await r.json(); _mem[key] = {t: Date.now(), d}; return d;
 }
 
@@ -274,11 +348,183 @@ async function getDetail(cid){
   } catch(e) { return {error: 'Could not load breakdown (' + e.message + ')'}; }
 }
 
+
+// ---------------------------------------------------------------- TFT Academy (its tier list JSON is CORS-open)
+const ACADEMY_TIERS = ['S', 'A', 'B'];
+let _acadForced = 0;
+
+function activeTraits(ids, U, T){
+  const cnt = {};
+  for (const a of new Set(ids)) for (const t of U[a]?.traits || []) cnt[t] = (cnt[t] || 0) + 1;
+  const out = [];
+  for (const [t, n] of Object.entries(cnt)) {
+    const d = T[t]; if (!d || d.type === 'unique') continue;
+    const lvl = d.mins.filter(m => m && n >= m).length;
+    if (lvl) out.push({id: t, name: d.name, n, style: (lvl <= d.styles.length ? d.styles[lvl-1] : 1) || 1});
+  }
+  return out.sort((a,b) => b.style - a.style || b.n - a.n);
+}
+
+async function getAcademy(force){
+  if (force && Date.now() - _acadForced > 60e3) _acadForced = Date.now(); else force = false;  // ⟳ at most once a minute
+  const set = _ctx.set || 'TFTSet19', num = set.replace(/\D/g, '') || '19';
+  const raw = await fetchJSON(`https://tftacademy.com/api/tierlist/comps?set=${num}`, 'academy_comps', 15*60e3, force);
+  const guides = raw && raw.guides;
+  if (!Array.isArray(guides) || !guides.length || !guides.every(g => g && typeof g === 'object' && 'finalComp' in g)) throw new Error('Academy data format changed');
+  let U = {}, T = {}, I = {};
+  try { ({U, T, I} = await lookup(set)); } catch(e) {}
+  const its = l => (l || []).filter(i => typeof i === 'string').map(i => ({id: i, name: I[i] || pretty(i)}));
+  const ok = u => u && typeof u === 'object' && u.apiName;
+  const ts = s => Date.parse(String(s || '').slice(0, 19).replace(' ', 'T') + 'Z') || 0;
+  const comps = [];
+  for (const g of guides) {
+    const tier = String(g.tier || '');
+    if (!ACADEMY_TIERS.includes(tier)) continue;
+    const main = g.mainChampion?.apiName || '';
+    const c = {id: 'a_' + g.id, name: g.title || g.metaTitle || 'Comp', tier, ord: ACADEMY_TIERS.indexOf(tier) * 100000 + (g.displayIndex || 0),
+      style: g.style || '', difficulty: String(g.difficulty || '').charAt(0) + String(g.difficulty || '').slice(1).toLowerCase(),
+      url: 'https://tftacademy.com/tierlist/comps/' + (g.compSlug || ''), carry: main ? unitObj(main, U) : null,
+      updated: ts(g.updated), locked: g.isPublic === false};
+    if (c.locked) { Object.assign(c, {units: c.carry ? [c.carry] : [], traits: [], carries: []}); comps.push(c); continue; }
+    const fc = (g.finalComp || []).filter(ok).sort((a,b) => ((b.items||[]).length - (a.items||[]).length) || ((U[b.apiName]?.cost||0) - (U[a.apiName]?.cost||0)));
+    c.units = fc.map(u => ({...unitObj(u.apiName, U), star: u.stars === 3}));
+    c.carries = fc.filter(u => u.items?.length).map(u => ({unit: u.apiName, items: its(u.items)}));
+    c.traits = activeTraits(fc.map(u => u.apiName), U, T);
+    c.board = fc.filter(u => Number.isInteger(u.boardIndex) && u.boardIndex >= 0 && u.boardIndex < 28)
+      .map(u => ({cell: (3 - Math.floor(u.boardIndex/7))*7 + u.boardIndex%7 + 1, ...unitObj(u.apiName, U)}));
+    c.early = (g.earlyComp || []).filter(ok).map(u => unitObj(u.apiName, U));
+    c.cap = [...(g.maxCap || []), ...(g.levelUpUnits || [])].filter(u => ok(u) && /^(DA_|TFT)/.test(u.apiName) && !u.apiName.includes('Flex')).map(u => unitObj(u.apiName, U));
+    c.alt = (g.altBuilds || []).filter(b => ok(b) && b.items?.length).map(b => ({unit: unitObj(b.apiName, U), items: its(b.items)}));
+    c.carousel = its((g.carousel || []).filter(ok).map(x => x.apiName));
+    c.augments = (g.augments || []).filter(a => ok(a) && !a.disabled).map(a => I[a.apiName] || pretty(a.apiName)).slice(0, 8);
+    c.augTip = g.augmentsTip || '';
+    c.tips = (g.tips || []).filter(t => t && t.tip).map(t => ({stage: t.stage || '', tip: t.tip}));
+    comps.push(c);
+  }
+  if (!comps.length) throw new Error('Academy data format changed');
+  comps.sort((a,b) => a.ord - b.ord); comps.forEach((c,i) => c.rank = i + 1);
+  return {comps, updated: Math.max(...comps.map(c => c.updated)), set: num};
+}
+
+// ---- Augments + Items views (metatft.com/augments and /items feeds; both allow browser requests)
+const AUG_TIERS = 'https://api-hc.metatft.com/tft-stat-api/augments_tiers';
+const ITEMS_API = 'https://api-hc.metatft.com/tft-stat-api/items_matches';
+const ITEM_RANKS = ['IRON','BRONZE','SILVER','GOLD','PLATINUM','EMERALD','DIAMOND','MASTER','GRANDMASTER','CHALLENGER'];
+const lookupRaw = set => fetchJSON(`https://data.metatft.com/lookups/${set}_latest_en_us.json`, 'lookup_'+set, 12*3600e3);
+
+function cleanDesc(a){
+  const cv = {...(a.curveTable||{}), ...(a.curveValues||{})};
+  let s = String(a.desc||'').replace(/<TFTCurveTable[^>]*\/>/g, tag => {
+    const row = /row="([^"]+)"/.exec(tag), v = row && cv[row[1]];
+    let x; try { x = Array.isArray(v[0]) ? v[0][1] : v[0]; } catch(e) { return '?'; }
+    if (x == null) return '?';
+    if (tag.includes('percent')) return Math.round(x*100) + '%';
+    return typeof x === 'number' ? String(+x.toFixed(2)) : String(x);
+  });
+  return s.replace(/<br\s*\/?>/g, ' ').replace(/<[^>]+>|@[A-Za-z0-9_.*]+@/g, '').replace(/\s+/g, ' ').trim();
+}
+
+async function getAugments(force){
+  const raw = await fetchJSON(AUG_TIERS, 'aug_tiers', 15*60e3, force);
+  const content = raw && raw.content, tiers = content && content.content && content.content.tierList;
+  if (!Array.isArray(tiers) || !tiers.length) throw new Error('Augment data format changed');
+  const set = raw.tier_list_set || raw.tft_set || 'TFTSet19';
+  const L = {}; for (const a of (await lookupRaw(set)).augments || []) if (a && a.apiName) L[a.apiName] = a;
+  const augs = [], seen = new Set();
+  tiers.forEach((t, ti) => (t.content || []).forEach(e => {
+    const a = e && L[e.id]; if (!a || seen.has(a.apiName)) return; seen.add(a.apiName);
+    augs.push({id: a.apiName, name: a.name || pretty(a.apiName), icon: String(a.icon||'').toLowerCase(), tier: String(t.label||'?'), t: ti,
+      rarity: a.rarity || '', rounds: (a.rounds||[]).filter(r => typeof r === 'string'), tags: (a.manual_tags||[]).filter(x => typeof x === 'string'), desc: cleanDesc(a)});
+  }));
+  if (!augs.length) throw new Error('Augment data format changed');
+  return {augs, updated: Date.parse(content.updated_at) || raw.updated || 0, author: (content.author||{}).gameName || '', set: set.replace(/\D/g,'')};
+}
+
+function itemCat(api, tags){
+  const has = w => tags.some(t => t.includes(w));
+  if (tags.includes('Emblem') || api.includes('Emblem') || has('Item.Emblem')) return 'emblem';
+  if (tags.includes('Artifact') || has('Item.Artifact')) return 'artifact';
+  if (has('Item.Support')) return 'support';
+  if (tags.includes('Component') || has('Item.Component')) return 'component';
+  if (tags.includes('Radiant') || has('Item.Radiant') || api.endsWith('Radiant')) return 'radiant';
+  if (has('Craftable') || api.startsWith('TFT_Item_')) return 'completed';
+  return 'other';
+}
+
+async function getItems(params, force){
+  const queue = params.get('queue') === '1160' ? '1160' : '1100', days = /^[1-7]$/.test(params.get('days')) ? params.get('days') : '3';
+  const ranks = String(params.get('rank') || '').split(',').filter(r => ITEM_RANKS.includes(r));
+  const parts = [`queue=${queue}`, 'patch=current', `days=${days}`];
+  if (queue === '1100') parts.push('rank=' + (ranks.length ? ranks : ITEM_RANKS.slice(4)).sort().join(','));
+  if (/^[A-Z]{2,3}\d?$/.test(params.get('server') || '')) parts.push('server=' + params.get('server'));
+  parts.push('permit_filter_adjustment=true');
+  const qs = parts.join('&');
+  const raw = await fetchJSON(`${ITEMS_API}?${qs}`, 'items_' + qs, 15*60e3, force);
+  const res = raw && raw.results;
+  if (!Array.isArray(res) || !res.every(r => r && r.places && r.itemName)) throw new Error('Item data format changed');
+  const set = raw.tft_set || 'TFTSet19';
+  const L = {}; for (const i of (await lookupRaw(set)).items || []) if (i && i.apiName) L[i.apiName] = i;
+  const games = ((raw.games || [])[0] || {}).count || 1;
+  const items = [];
+  for (const r of res) {
+    const api = r.itemName, p = r.places.slice(0, 8).map(x => x || 0), n = p.reduce((a, b) => a + b, 0);
+    if (!L[api] || !n) continue;
+    const it = L[api], cat = itemCat(api, it.tags || []);
+    const avg = p.reduce((a, x, i) => a + (i + 1) * x, 0) / n, freq = n / games;
+    const [c, e] = ['artifact','support','radiant'].includes(cat) ? [0, 0] : cat === 'emblem' ? [.125, .25] : [.5, 1];
+    const score = (4.5 - avg + c) * freq ** e;   // MetaTFT's own item tier score
+    items.push({id: api, name: it.name || pretty(api), cat, avg: +avg.toFixed(2), top4: +(p.slice(0,4).reduce((a,b)=>a+b,0)/n).toFixed(3),
+      win: +(p[0]/n).toFixed(3), pick: +freq.toFixed(3), games: n, score,
+      tier: score > .3 ? 'S' : score > .2 ? 'A' : score > .1 ? 'B' : score > 0 ? 'C' : 'D'});
+  }
+  if (!items.length) throw new Error('Item data format changed');
+  const fa = raw.filter_adjustment || {}, rp = raw.resolved_patch || {};
+  return {items, updated: raw.updated, games, set, patch: `${rp.patch||''}${rp.b_patch_version||''}`, adjusted: fa.override_applied ? fa.new_rank_filter : null};
+}
+
+// ---------------------------------------------------------------- BIS view (tftacademy.com/tierlist/bis builds itself from this CORS-open JSON)
+const BIS_SHOWN = 3;  // Academy's BIS page shows the first 3 recommended items; the rest are alternatives
+let _bisForced = 0;
+async function getBis(force){
+  if (force && Date.now() - _bisForced > 60e3) _bisForced = Date.now(); else force = false;  // ⟳ at most once a minute
+  const set = _ctx.set || 'TFTSet19', num = set.replace(/\D/g, '') || '19';
+  const raw = await fetchJSON(`https://tftacademy.com/api/assets/champions?set=${num}`, 'academy_bis', 15*60e3, force);
+  const champs = raw && raw.champions;
+  if (!Array.isArray(champs) || !champs.length || !champs.every(c => c && typeof c === 'object' && c.apiName && Array.isArray(c.recommendedItems)))
+    throw new Error('Academy BIS data format changed');
+  let L = {U: {}, T: {}, I: {}}; try { L = await lookup(set); } catch(e) {}
+  const {U, T, I} = L, ts = s => Date.parse(String(s || '').slice(0, 19).replace(' ', 'T') + 'Z') || 0;
+  const it = i => ({id: i, name: I[i] || pretty(i)});
+  const out = []; let upd = 0;
+  for (const c of champs) {
+    const recs = c.recommendedItems.filter(i => typeof i === 'string' && i);
+    if (!recs.length) continue;  // Academy's page skips champions without items
+    const seen = new Set(recs.slice(0, BIS_SHOWN)), alts = [];
+    for (const i of recs.slice(BIS_SHOWN)) if (!seen.has(i)) { seen.add(i); alts.push(it(i)); }
+    out.push({id: c.apiName, name: c.name || U[c.apiName]?.name || pretty(c.apiName), cost: c.cost || 0, role: c.role || '',
+      traits: Object.keys(c.traitContributions || {}).map(t => T[t]?.name || pretty(t)), items: recs.slice(0, BIS_SHOWN).map(it), alts});
+    upd = Math.max(upd, ts(c.updated));
+  }
+  if (!out.length) throw new Error('Academy BIS data format changed');
+  out.sort((a, b) => a.cost - b.cost || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+  return {champs: out, updated: upd, set: num};
+}
+
 const CDN = (kind, id, w=48) => `https://cdn.metatft.com/cdn-cgi/image/width=${w},height=${w},format=auto/https://cdn.metatft.com/file/metatft/${kind}/${id.toLowerCase()}.png`;
 const $ = s => document.querySelector(s);
 const S = JSON.parse(localStorage.getItem('tftov') || '{}');
-S.pins ??= []; S.routes ??= []; S.compact ??= false; S.pinnedOnly ??= false; S.focus ??= false; S.open ??= null; S.tab ??= 'board';
-if (!['board','items','boards','more'].includes(S.tab)) S.tab = 'board';
+S.pins ??= []; S.pinsA ??= []; S.src ??= 'meta'; if (!['meta','academy'].includes(S.src)) S.src = 'meta'; S.routes ??= []; S.compact ??= false; S.pinnedOnly ??= false; S.focus ??= false; S.open ??= null; S.tab ??= 'board';
+if (!['board','items','boards','more','guide'].includes(S.tab)) S.tab = 'board';
+S.view ??= 'comps'; if (!['comps','augs','items','bis'].includes(S.view)) S.view = 'comps';
+S.bf = {cost:'', alts:true, ...(S.bf||{})};
+S.af = {rarity:'', stage:'', type:'', tier:'', ...(S.af||{})};
+S.if = {queue:'1100', days:'3', rank:'PLATINUM', server:'', cat:'', ...(S.if||{})};
+S.asort ??= {k:'tier', d:1}; S.isort ??= {k:'tier', d:1};
+const ACAD = () => S.src === 'academy';
+const pins = () => ACAD() ? S.pinsA : S.pins;
+const setPins = v => { if (ACAD()) S.pinsA = v; else S.pins = v; };
+const TABS = () => ACAD() ? [['board','Positioning'],['items','Items'],['guide','Guide']] : [['board','Positioning'],['items','Items'],['boards','Boards'],['more','Matchups']];
+if (!TABS().some(([k])=>k===S.tab)) S.tab = 'board';
 const save = () => localStorage.setItem('tftov', JSON.stringify(S));
 let DATA = null; const DET = {};
 
@@ -304,7 +550,8 @@ function routeHTML(c){
 }
 
 function cardHTML(c){
-  const pinned = S.pins.includes(c.id), open = S.open === c.id, route = S.routes.includes(c.id);
+  if (ACAD()) return acadCardHTML(c);
+  const pinned = pins().includes(c.id), open = S.open === c.id, route = S.routes.includes(c.id);
   const carry = Object.fromEntries(c.carries.map(x => [x.unit, x.items]));
   return `<div class="card${pinned?' pinned':''}${open?' open':''}" data-id="${c.id}">
     <div class="head" data-act="open">
@@ -321,8 +568,62 @@ function cardHTML(c){
       <button class="rbtn${route?' on':''}" data-act="route">Route <span class="chev">▼</span></button>
     </div>
     ${route ? `<div class="route">${routeHTML(c)}</div>` : ''}
-    ${open ? `<div class="detail"><div class="seg">${[['board','Positioning'],['items','Items'],['boards','Boards'],['more','Matchups']].map(([k,l])=>`<div class="${S.tab===k?'on':''}" data-tab="${k}">${l}</div>`).join('')}</div>${paneHTML(c)}</div>` : ''}
+    ${open ? `<div class="detail"><div class="seg">${TABS().map(([k,l])=>`<div class="${S.tab===k?'on':''}" data-tab="${k}">${l}</div>`).join('')}</div>${paneHTML(c)}</div>` : ''}
   </div>`;
+}
+
+const ago = t => { const m = Math.max(0, Math.round((Date.now() - t)/60000)); return m < 1 ? 'just now' : m < 120 ? m+'m ago' : m < 2880 ? Math.round(m/60)+'h ago' : Math.round(m/1440)+'d ago'; };
+
+function acadCardHTML(c){
+  const pinned = pins().includes(c.id), open = S.open === c.id;
+  const carry = Object.fromEntries(c.carries.map(x => [x.unit, x.items]));
+  const tabs = TABS().map(([k,l])=>`<div class="${S.tab===k?'on':''}" data-tab="${k}">${l}</div>`).join('');
+  return `<div class="card${pinned?' pinned':''}${open?' open':''}" data-id="${esc(c.id)}">
+    <div class="head" data-act="open">
+      <div class="tier" style="background:var(--${c.tier})">${c.tier}</div>
+      <div class="title">
+        <div class="name">${esc(c.name)} <span class="rk">#${c.rank}</span></div>
+        <div class="sub">${c.carry?`Carry <b>${esc(c.carry.name)}</b><span class="sep">·</span>`:''}Academy ${c.tier} tier</div>
+      </div>
+      <div class="tags">${c.style?`<span class="tag">${esc(c.style)}</span>`:''}${c.difficulty?`<span class="tag ${esc(c.difficulty)}">${esc(c.difficulty)}</span>`:''}<button class="pin" data-act="pin" title="Pin / highlight">${pinned?'★':'☆'}</button></div>
+    </div>
+    <div class="units">${c.units.map(u => unit(u, carry[u.id]||[])).join('')}</div>
+    <div class="foot"><div class="traits">${c.locked?'<span class="tag lock">Academy+ guide</span>':c.traits.slice(0,5).map(trait).join('')}</div></div>
+    ${open ? `<div class="detail">${c.locked ? '' : `<div class="seg">${tabs}</div>`}${acadPaneHTML(c)}</div>` : ''}
+  </div>`;
+}
+
+function hexHTML(board){
+  const at = Object.fromEntries(board.map(b => [b.cell, b]));
+  let rows = '';
+  for (let r = 3; r >= 0; r--) {
+    rows += `<div class="hrow${r%2?'':' off'}">`;
+    for (let col = 0; col < 7; col++) {
+      const u = at[r*7+col+1];
+      rows += u ? `<div class="h fill k${u.cost||1}" title="${esc(u.name)}"><div style="background-image:url('${CDN('champions',u.id)}')"></div></div>` : '<div class="h"></div>';
+    }
+    rows += '</div>';
+  }
+  return `<div class="hex">${rows}</div>`;
+}
+
+function acadPaneHTML(c){
+  const link = `<a class="glink" href="${esc(c.url)}" target="_blank" rel="noopener">Full guide on tftacademy.com ↗</a>`;
+  if (c.locked) return `<div class="hint" style="margin-top:2px">This is an Academy+ guide; its board and items are on their site.</div>${link}`;
+  if (S.tab === 'items') {
+    const per = c.carries.map(x => `<div class="row">${mini(c.units.find(u=>u.id===x.unit)||{id:x.unit,name:x.unit})}${x.items.map(item).join('')}<span class="r">${esc((c.units.find(u=>u.id===x.unit)||{}).name||'')}</span></div>`).join('');
+    const alt = c.alt.length ? `<div class="h6">Alternative builds</div>${c.alt.map(x=>`<div class="row">${mini(x.unit)}${x.items.map(item).join('')}<span class="r">${esc(x.unit.name)}</span></div>`).join('')}` : '';
+    const car = c.carousel.length ? `<div class="h6">Carousel priority</div><div class="row" style="flex-wrap:wrap;gap:4px">${c.carousel.map(item).join('')}</div>` : '';
+    return `<div class="h6">Final board items</div>${per || '<div class="loading">No items listed</div>'}${alt}${car}`;
+  }
+  if (S.tab === 'guide') {
+    const early = c.early.length ? `<div class="h6">Early board</div><div class="row" style="flex-wrap:wrap">${c.early.map(mini).join('')}</div>` : '';
+    const cap = c.cap.length ? `<div class="h6">Level-up / max-cap units</div><div class="row" style="flex-wrap:wrap">${c.cap.map(mini).join('')}</div>` : '';
+    const tips = c.tips.length ? `<div class="h6">Game plan</div>${c.tips.map(t=>`<div class="tip"><b>${esc(t.stage)}:</b> ${esc(t.tip)}</div>`).join('')}` : '';
+    const aug = (c.augments.length || c.augTip) ? `<div class="h6">Augments</div>${c.augments.length?`<div class="chips" style="margin-bottom:6px">${c.augments.map(a=>`<span class="chip">${esc(a)}</span>`).join('')}</div>`:''}${c.augTip?`<div class="tip">${esc(c.augTip)}</div>`:''}` : '';
+    return early + cap + tips + aug + link;
+  }
+  return c.board.length ? `${hexHTML(c.board)}<div class="hint">Academy's final board · front row on top</div>${link}` : `<div class="loading">No board listed</div>${link}`;
 }
 
 function paneHTML(c){
@@ -330,18 +631,8 @@ function paneHTML(c){
   if (!d) return '<div class="loading">Loading breakdown…</div>';
   if (d.error) return `<div class="err">${esc(d.error)}</div>`;
   if (S.tab === 'board') {
-    const at = Object.fromEntries(d.board.map(b => [b.cell, b]));
-    let rows = '';
-    for (let r = 3; r >= 0; r--) {
-      rows += `<div class="hrow${r%2?'':' off'}">`;
-      for (let col = 0; col < 7; col++) {
-        const u = at[r*7+col+1];
-        rows += u ? `<div class="h fill k${u.cost||1}" title="${esc(u.name)}"><div style="background-image:url('${CDN('champions',u.id)}')"></div></div>` : '<div class="h"></div>';
-      }
-      rows += '</div>';
-    }
     const star = d.stars.length ? `<div class="h6">3-star targets</div>${d.stars.map(s=>`<div class="row">${mini(s)}<span>${esc(s.name)}</span><span class="r">3★ in <b>${Math.round(s.rate*100)}%</b> of games</span></div>`).join('')}` : '';
-    return `<div class="hex">${rows}</div><div class="hint">Level 8 board · front row on top</div>${star}`;
+    return `${hexHTML(d.board)}<div class="hint">Level 8 board · front row on top</div>${star}`;
   }
   if (S.tab === 'items') {
     const top = `<div class="h6">Best items in this comp</div><div class="row" style="flex-wrap:wrap;gap:4px">${d.topItems.map(item).join('')}</div>`;
@@ -361,15 +652,163 @@ function paneHTML(c){
   return `<div class="h6">Sample</div><div class="chips"><span class="chip">Games <b>${c.games.toLocaleString()}</b></span><span class="chip">Rank <b>#${c.rank}</b></span><span class="chip">Top 4 <b>${pct(c.top4)}</b></span><span class="chip">Win <b>${pct(c.win)}</b></span></div>${ctr}${aug}`;
 }
 
+// ---------------------------------------------------------------- Augments + Items views
+let AUG = null, ITEMS = null, AUGERR = null, ITEMSERR = null;
+const RANK_OPTS = [['IRON','Iron+'],['BRONZE','Bronze+'],['SILVER','Silver+'],['GOLD','Gold+'],['PLATINUM','Plat+'],['EMERALD','Emerald+'],['DIAMOND','Diamond+'],['MASTER','Master+'],['GRANDMASTER','GM+'],['CHALLENGER','Challenger']];
+const RANK_ORDER = RANK_OPTS.map(r=>r[0]);
+const REGIONS = [['','All regions'],['NA1','NA'],['EUW1','EUW'],['EUN1','EUNE'],['KR','KR'],['BR1','BR'],['JP1','JP'],['LA1','LAN'],['LA2','LAS'],['ME1','ME'],['OC1','OCE'],['RU','RU'],['SG2','SEA'],['TR1','TR'],['TW2','TW'],['VN2','VN']];
+const ICATS = [['','All'],['completed','Completed'],['component','Components'],['artifact','Artifacts'],['radiant','Radiant'],['emblem','Emblems'],['support','Support'],['other','Other']];
+const TIER_ORD = {S:0,A:1,B:2,C:3,D:4};
+const RAR_ORD = {Silver:0,Gold:1,Prismatic:2};
+const itemParams = () => { const f = S.if, p = new URLSearchParams({queue:f.queue, days:f.days});
+  if (f.queue === '1100') p.set('rank', RANK_ORDER.slice(RANK_ORDER.indexOf(f.rank) < 0 ? 4 : RANK_ORDER.indexOf(f.rank)).join(','));
+  if (f.server) p.set('server', f.server); return p; };
+const sel = (k, val, opts, grp) => `<select data-f="${k}" data-g="${grp}" class="${val?'set':''}">${opts.map(([v,l])=>`<option value="${esc(v)}"${String(v)===String(val)?' selected':''}>${esc(l)}</option>`).join('')}</select>`;
+
+function filtersHTML(){
+  if (S.view === 'augs') { const f = S.af;
+    return sel('tier', f.tier, [['','All tiers'],...'SABCD'.split('').map(t=>[t,t+' tier'])], 'af') +
+      sel('rarity', f.rarity, [['','All rarities'],['Silver','Silver'],['Gold','Gold'],['Prismatic','Prismatic']], 'af') +
+      sel('stage', f.stage, [['','All stages'],['2-1','Stage 2-1'],['3-2','Stage 3-2'],['4-2','Stage 4-2']], 'af') +
+      sel('type', f.type, [['','All types'],['econ','Econ'],['items','Items'],['combat','Combat'],['trait','Trait'],['scaling','Scaling'],['misc','Misc']], 'af');
+  }
+  if (S.view === 'items') { const f = S.if;
+    return sel('queue', f.queue==='1100'?'':f.queue, [['','Ranked'],['1160','Double Up']], 'if') +
+      (f.queue === '1100' ? sel('rank', f.rank==='PLATINUM'?'':f.rank, RANK_OPTS.map(([v,l])=>[v==='PLATINUM'?'':v,l]), 'if') : '') +
+      sel('days', f.days==='3'?'':f.days, [['1','Last day'],['2','Last 2 days'],['','Last 3 days'],['4','Last 4 days'],['5','Last 5 days'],['6','Last 6 days'],['7','Last 7 days']], 'if') +
+      sel('server', f.server, REGIONS, 'if') +
+      `<div class="fchips">${ICATS.map(([v,l])=>`<span class="fchip${S.if.cat===v?' on':''}" data-cat="${v}">${l}</span>`).join('')}</div>`;
+  }
+  return '';
+}
+
+const th = (sortS, k, label, l) => `<th class="${l?'l ':''}${sortS.k===k?'on':''}" data-sort="${k}">${label}${sortS.k===k?(sortS.d>0?' ▾':' ▴'):''}</th>`;
+
+function augsHTML(){
+  if (AUGERR) return `<div class="err">Augments offline.<br>${esc(AUGERR)}<br><br>Comps still work; try ⟳ later.</div>`;
+  if (!AUG) return '<div class="loading">Loading augments…</div>';
+  const q = $('#q').value.trim().toLowerCase(), f = S.af, so = S.asort;
+  let rows = AUG.augs.filter(a => (!q || a.name.toLowerCase().includes(q) || a.desc.toLowerCase().includes(q)) &&
+    (!f.tier || a.tier === f.tier) && (!f.rarity || a.rarity === f.rarity) && (!f.stage || a.rounds.includes(f.stage)) && (!f.type || a.tags.includes(f.type)));
+  const key = {tier: a => a.t*10 + (RAR_ORD[a.rarity]??3), name: a => a.name, rarity: a => (RAR_ORD[a.rarity]??3)*10 + a.t, stage: a => (a.rounds[0]||'9') + a.t}[so.k] || (a => a.t);
+  rows.sort((a,b) => { const x = key(a), y = key(b); return (x < y ? -1 : x > y ? 1 : a.name.localeCompare(b.name)) * so.d; });
+  if (!rows.length) return '<div class="loading">No augments match.</div>';
+  let last = null;
+  const body = rows.map(a => { let h = '';
+    if (so.k === 'tier' && a.tier !== last) { last = a.tier; h = `<tr class="tierhead"><td colspan="4">${esc(a.tier)} tier</td></tr>`; }
+    return h + `<tr title="${esc(a.desc)}"><td><span class="tb" style="background:var(--${TIER_ORD[a.tier]!=null?a.tier:'X'},var(--X))">${esc(a.tier)}</span></td>
+      <td class="l"><div class="nm"><div class="ic ${esc(a.rarity)}" style="background-image:url('https://cdn.metatft.com/cdn-cgi/image/width=52,height=52,format=auto/https://cdn.metatft.com/file/metatft/augments/${esc(a.icon)}.png')"></div><span>${esc(a.name)}<small>${esc(a.tags.join(' · '))}</small></span></div></td>
+      <td><span class="rar ${esc(a.rarity)}">${esc(a.rarity)}</span></td><td>${esc(a.rounds.join(' ') || '–')}</td></tr>`; }).join('');
+  return `<table class="tbl"><thead><tr>${th(so,'tier','Tier')}${th(so,'name','Augment',1)}${th(so,'rarity','Rarity')}${th(so,'stage','Stage')}</tr></thead><tbody>${body}</tbody></table>`;
+}
+
+function itemsHTML(){
+  if (ITEMSERR) return `<div class="err">Items offline.<br>${esc(ITEMSERR)}<br><br>Comps still work; try ⟳ later.</div>`;
+  if (!ITEMS) return '<div class="loading">Loading items…</div>';
+  const q = $('#q').value.trim().toLowerCase(), so = S.isort;
+  let rows = ITEMS.items.filter(i => (!q || i.name.toLowerCase().includes(q)) && (!S.if.cat || i.cat === S.if.cat));
+  const dir = {tier:-1, name:1, avg:1, top4:-1, win:-1, pick:-1}[so.k] ?? 1;   // natural "best first" direction per column
+  const key = so.k === 'tier' ? (i => i.score) : (i => i[so.k]);
+  rows.sort((a,b) => { const x = key(a), y = key(b); return (typeof x === 'string' ? x.localeCompare(y) : (x - y)) * dir * so.d; });
+  if (!rows.length) return '<div class="loading">No items match.</div>';
+  const catName = Object.fromEntries(ICATS);
+  const body = rows.map(i => `<tr title="${esc(i.name)} · ${i.games.toLocaleString()} games"><td><span class="tb" style="background:var(--${i.tier})">${i.tier}</span></td>
+    <td class="l"><div class="nm"><div class="ic" style="background-image:url('${CDN('items',i.id,52)}')"></div><span>${esc(i.name)}<small>${esc(catName[i.cat]||'')}</small></span></div></td>
+    <td><b>${i.avg.toFixed(2)}</b></td><td>${pct(i.top4)}</td><td>${pct(i.win)}</td><td>${(i.pick*100).toFixed(i.pick < .1 ? 1 : 0)}%</td></tr>`).join('');
+  return `<table class="tbl"><thead><tr>${th(so,'tier','Tier')}${th(so,'name','Item',1)}${th(so,'avg','Avg')}${th(so,'top4','Top4')}${th(so,'win','Win')}${th(so,'pick','Freq')}</tr></thead><tbody>${body}</tbody></table>`;
+}
+
+function augMeta(){
+  if (AUGERR) return 'Augments offline';
+  if (!AUG) return 'loading…';
+  return `MetaTFT augment tier list <span class="dot">·</span> by ${esc(AUG.author || 'MetaTFT')} <span class="dot">·</span> ${AUG.augs.length} augments <span class="dot">·</span> updated ${ago(AUG.updated)}`;
+}
+function itemMeta(){
+  if (ITEMSERR) return 'Items offline';
+  if (!ITEMS) return 'loading…';
+  const f = S.if, rk = f.queue === '1100' ? (RANK_OPTS.find(r=>r[0]===f.rank)||RANK_OPTS[4])[1] : 'Double Up';
+  return `Patch ${esc(ITEMS.patch)} <span class="dot">·</span> ${esc(rk)}${ITEMS.adjusted?' (widened)':''} <span class="dot">·</span> ${f.days}d <span class="dot">·</span> ${ITEMS.games>=1e6?(ITEMS.games/1e6).toFixed(1)+'M':Math.round(ITEMS.games/1000)+'k'} games <span class="dot">·</span> ${ago(ITEMS.updated)}`;
+}
+
+let augSeq = 0, itemSeq = 0;
+async function loadAug(refresh){
+  const seq = ++augSeq;
+  try { const d = await fetchAug(refresh); if (seq !== augSeq) return; AUG = d; AUGERR = null; }
+  catch(e){ if (seq !== augSeq) return; AUG = null; AUGERR = e.message || 'Could not load augments'; }
+  if (S.view === 'augs') render();
+}
+async function loadItems(refresh){
+  const seq = ++itemSeq; ITEMS = null; ITEMSERR = null; if (S.view === 'items') render();
+  try { const d = await fetchItems(refresh); if (seq !== itemSeq) return; ITEMS = d; }
+  catch(e){ if (seq !== itemSeq) return; ITEMSERR = e.message || 'Could not load items'; }
+  if (S.view === 'items') render();
+}
+async function fetchAug(refresh){ return getAugments(refresh); }
+async function fetchItems(refresh){ return getItems(itemParams(), refresh); }
+
+// ---------------------------------------------------------------- BIS view (tftacademy.com/tierlist/bis)
+let BIS = null, BISERR = null, bisSeq = 0;
+const BIS_COSTS = [['','All'],['1','1'],['2','2'],['3','3'],['4','4'],['5','5'],['7','7']];
+function bisFiltersHTML(){
+  return `<div class="fchips">${BIS_COSTS.map(([v,l])=>`<span class="fchip${S.bf.cost===v?' on':''}" data-bcost="${v}">${v?l+'-cost':l}</span>`).join('')}` +
+    `<span class="fchip${S.bf.alts?' on':''}" data-balts="1" title="Show Academy's alternative items (not shown on their BIS page)">Alternatives</span></div>`;
+}
+function bisHTML(){
+  if (BISERR) return `<div class="err">BIS offline.<br>${esc(BISERR)}<br><br>Comps still work; try ⟳ later.</div>`;
+  if (!BIS) return '<div class="loading">Loading best-in-slot items…</div>';
+  const q = $('#q').value.trim().toLowerCase();
+  const rows = BIS.champs.filter(c => (!S.bf.cost || String(c.cost) === S.bf.cost) &&
+    (!q || c.name.toLowerCase().includes(q) || c.role.toLowerCase().includes(q) || c.traits.some(t => t.toLowerCase().includes(q)) ||
+     String(c.cost) === q || c.items.concat(c.alts).some(i => i.name.toLowerCase().includes(q))));
+  if (!rows.length) return '<div class="loading">No champions match.</div>';
+  const groups = [...new Set(rows.map(c => c.cost))].sort((a,b) => a-b);
+  return groups.map(cost => { const cs = rows.filter(c => c.cost === cost);
+    const head = `<div class="bish k${cost}"><i></i>${cost}-cost<small>${cs.length}</small></div>`;
+    if (S.compact) return head + `<div class="bisgrid">${cs.map(c => `<div class="bt k${c.cost}" title="${esc(c.name)} · ${esc(c.items.map(i=>i.name).join(', '))}"><div class="bc" style="background-image:url('${CDN('champions',c.id,64)}')"></div><div class="bi">${c.items.map(item).join('')}</div></div>`).join('')}</div>`;
+    return head + cs.map(c => `<div class="br k${c.cost}"><div class="bc" title="${esc(c.name)}" style="background-image:url('${CDN('champions',c.id,64)}')"></div>
+      <div class="bn">${esc(c.name)}<small>${esc([c.role, ...c.traits].filter(Boolean).join(' · '))}</small></div><div class="bi">${c.items.map(item).join('')}</div>
+      ${S.bf.alts && c.alts.length ? `<div class="ba"><span>alt</span>${c.alts.map(item).join('')}</div>` : ''}</div>`).join('');
+  }).join('');
+}
+function bisMeta(){
+  if (BISERR) return 'BIS offline';
+  if (!BIS) return 'loading…';
+  return `TFT Academy best in slot <span class="dot">·</span> ${BIS.champs.length} champions <span class="dot">·</span> updated ${ago(BIS.updated)}`;
+}
+async function loadBis(refresh){
+  const seq = ++bisSeq;
+  try { const d = await fetchBis(refresh); if (seq !== bisSeq) return; BIS = d; BISERR = null; }
+  catch(e){ if (seq !== bisSeq) return; BIS = null; BISERR = e.message || 'Could not load BIS'; }
+  if (S.view === 'bis') render();
+}
+async function fetchBis(refresh){ return getBis(refresh); }
+
 function render(){
+  document.body.classList.toggle('v-augs', S.view === 'augs'); document.body.classList.toggle('v-items', S.view === 'items'); document.body.classList.toggle('v-bis', S.view === 'bis');
+  document.querySelectorAll('#views span').forEach(x => x.classList.toggle('on', x.dataset.view === S.view));
+  if (S.view !== 'comps') {
+    document.body.classList.toggle('compact', S.compact); document.body.classList.remove('focus');
+    $('#bCompact').classList.toggle('on', S.compact);
+    $('#q').placeholder = S.view === 'augs' ? 'Search augments' : S.view === 'bis' ? 'Search champions' : 'Search items';
+    const fh = S.view === 'bis' ? bisFiltersHTML() : filtersHTML(); if ($('#filters').dataset.h !== fh) { $('#filters').innerHTML = fh; $('#filters').dataset.h = fh; }
+    $('#meta').innerHTML = S.view === 'augs' ? augMeta() : S.view === 'bis' ? bisMeta() : itemMeta();
+    const scroll = $('#list').scrollTop;
+    $('#list').innerHTML = S.view === 'augs' ? augsHTML() : S.view === 'bis' ? bisHTML() : itemsHTML();
+    $('#list').scrollTop = scroll;
+    return;
+  }
+  $('#q').placeholder = 'Search';
   document.body.classList.toggle('compact', S.compact);
   document.body.classList.toggle('focus', S.focus && !!S.open);
+  document.body.classList.toggle('academy', ACAD());
+  document.querySelectorAll('#src span').forEach(x => x.classList.toggle('on', x.dataset.src === S.src));
   $('#bCompact').classList.toggle('on', S.compact); $('#bPinned').classList.toggle('on', S.pinnedOnly); $('#bFocus').classList.toggle('on', S.focus);
   if (!DATA) return;
   const q = $('#q').value.trim().toLowerCase();
   let comps = DATA.comps.filter(c => !q || c.name.toLowerCase().includes(q) || c.units.some(u=>u.name.toLowerCase().includes(q)) || c.traits.some(t=>t.name.toLowerCase().includes(q)));
-  if (S.pinnedOnly) comps = comps.filter(c => S.pins.includes(c.id));
-  comps.sort((a,b) => (S.pins.includes(b.id) - S.pins.includes(a.id)) || a.avg - b.avg);
+  const P = pins();
+  if (S.pinnedOnly) comps = comps.filter(c => P.includes(c.id));
+  comps.sort((a,b) => (P.includes(b.id) - P.includes(a.id)) || ((a.ord ?? a.avg) - (b.ord ?? b.avg)));
   const scroll = $('#list').scrollTop;
   $('#list').innerHTML = comps.map(cardHTML).join('') || `<div class="loading">${S.pinnedOnly ? 'No pinned comps yet. Tap ☆ on a comp.' : 'No comps match.'}</div>`;
   $('#list').scrollTop = scroll;
@@ -383,10 +822,29 @@ async function loadDetail(id){
   render();
 }
 
+async function fetchComps(refresh){ return ACAD() ? getAcademy(refresh) : getComps(refresh); }
+
+let loadSeq = 0;
 async function load(refresh){
+  if (S.view === 'augs') return loadAug(refresh);
+  if (S.view === 'items') return loadItems(refresh);
+  if (S.view === 'bis') return loadBis(refresh);
+  return loadComps(refresh);
+}
+async function loadComps(refresh){
+  const seq = ++loadSeq, acad = ACAD();
   $('#meta').textContent = 'loading…';
   try {
-    DATA = await getComps(refresh);
+    const data = await fetchComps(refresh);
+    if (seq !== loadSeq) return;
+    DATA = data;
+    if (S.view !== 'comps') return;
+    if (acad) {
+      const ids = new Set(DATA.comps.map(c=>c.id));
+      if (S.open && !ids.has(S.open)) S.open = null;
+      $('#meta').innerHTML = `TFT Academy <span class="dot">·</span> Set ${esc(DATA.set)} <span class="dot">·</span> ${DATA.comps.length} comps (S–B) <span class="dot">·</span> updated ${ago(DATA.updated)}`;
+      render(); return;
+    }
     if (refresh) for (const k in DET) delete DET[k];
     const mins = Math.max(0, Math.round((Date.now() - DATA.updated)/60000));
     $('#meta').innerHTML = `Patch ${esc(DATA.patch)} <span class="dot">·</span> Emerald+ <span class="dot">·</span> ${Math.round(DATA.games/1000)}k games <span class="dot">·</span> ${mins<1?'just now':mins+'m ago'}`;
@@ -395,25 +853,62 @@ async function load(refresh){
     S.routes = S.routes.filter(id => ids.has(id));
     [S.open, ...S.routes].filter(Boolean).forEach(loadDetail);
     render();
-  } catch(e){ $('#meta').textContent = 'offline'; $('#list').innerHTML = `<div class="err">Couldn't reach MetaTFT.<br>${esc(e.message||'')}</div>`; }
+  } catch(e){
+    if (seq !== loadSeq) return;
+    DATA = null;
+    if (S.view !== 'comps') return;
+    if (acad) { $('#meta').textContent = 'Academy offline'; $('#list').innerHTML = `<div class="err">Academy offline.<br>${esc(e.message||'')}<br><br>Switch to MetaTFT above, or try ⟳ later.</div>`; }
+    else { $('#meta').textContent = 'offline'; $('#list').innerHTML = `<div class="err">Couldn't reach MetaTFT.<br>${esc(e.message||'')}</div>`; }
+  }
 }
 
 $('#list').addEventListener('click', e => {
   const card = e.target.closest('.card'); if (!card) return;
   const id = card.dataset.id, act = e.target.closest('[data-act]')?.dataset.act, tab = e.target.closest('[data-tab]')?.dataset.tab;
-  if (act === 'pin') S.pins = S.pins.includes(id) ? S.pins.filter(x=>x!==id) : [...S.pins, id];
-  else if (act === 'route') { S.routes = S.routes.includes(id) ? S.routes.filter(x=>x!==id) : [...S.routes, id]; loadDetail(id); }
+  if (act === 'pin') setPins(pins().includes(id) ? pins().filter(x=>x!==id) : [...pins(), id]);
+  else if (act === 'route' && !ACAD()) { S.routes = S.routes.includes(id) ? S.routes.filter(x=>x!==id) : [...S.routes, id]; loadDetail(id); }
   else if (tab) S.tab = tab;
-  else if (act === 'open') { S.open = S.open === id ? null : id; if (S.open) loadDetail(id); }
+  else if (act === 'open' && ACAD()) { S.open = S.open === id ? null : id; if (!TABS().some(([k])=>k===S.tab)) S.tab = 'board'; }
+  else if (act === 'open') { S.open = S.open === id ? null : id; if (!TABS().some(([k])=>k===S.tab)) S.tab = 'board'; if (S.open) loadDetail(id); }
   else return;
   save(); render();
 });
 $('#q').addEventListener('input', render);
+$('#views').addEventListener('click', e => {
+  const v = e.target.closest('[data-view]')?.dataset.view;
+  if (!v || v === S.view) return;
+  S.view = v; $('#q').value = ''; $('#list').scrollTop = 0; save();
+  if (v === 'comps') { $('#filters').innerHTML = ''; $('#filters').dataset.h = ''; if (!DATA) $('#list').innerHTML = '<div class="loading">Loading…</div>'; render(); loadComps(false); }
+  else { render(); if (v === 'augs' ? !AUG : v === 'bis' ? !BIS : !ITEMS) load(false); }
+});
+$('#filters').addEventListener('change', e => {
+  const el = e.target.closest('select[data-f]'); if (!el) return;
+  const g = el.dataset.g, k = el.dataset.f, defs = {queue:'1100', rank:'PLATINUM', days:'3'};
+  S[g][k] = el.value || (g === 'if' ? (defs[k] ?? '') : '');
+  save(); if (g === 'if') loadItems(false); else render();
+});
+$('#filters').addEventListener('click', e => { const c = e.target.closest('[data-cat]'); if (!c) return; S.if.cat = c.dataset.cat; save(); render(); });
+$('#filters').addEventListener('click', e => { const c = e.target.closest('[data-bcost]'), a = e.target.closest('[data-balts]'); if (!c && !a) return;
+  if (c) S.bf.cost = c.dataset.bcost; else S.bf.alts = !S.bf.alts; save(); render(); });
+$('#list').addEventListener('click', e => {
+  const h = e.target.closest('th[data-sort]'); if (!h) return;
+  const so = S.view === 'augs' ? S.asort : S.isort, k = h.dataset.sort;
+  if (so.k === k) so.d = -so.d; else { so.k = k; so.d = 1; }
+  save(); render();
+});
+$('#src').addEventListener('click', e => {
+  const src = e.target.closest('[data-src]')?.dataset.src;
+  if (!src || src === S.src) return;
+  S.src = src; S.open = null; if (!TABS().some(([k])=>k===S.tab)) S.tab = 'board';
+  DATA = null; $('#list').innerHTML = '<div class="loading">Loading…</div>';
+  save(); render(); load(false);
+});
 $('#bCompact').onclick = () => { S.compact = !S.compact; save(); render(); };
 $('#bPinned').onclick = () => { S.pinnedOnly = !S.pinnedOnly; save(); render(); };
 $('#bFocus').onclick = () => { S.focus = !S.focus; save(); render(); };
 $('#bRefresh').onclick = () => load(true);
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { $('#q').value=''; if (S.focus) S.focus=false; else { S.open=null; S.routes=[]; } save(); render(); } });
+render();
 load(false);
 setInterval(() => load(false), 30*60*1000);
 </script>
