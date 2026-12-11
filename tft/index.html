@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TFT Comps</title>
+<meta name="theme-color" content="#0b0d14">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<style>
+:root{
+  --bg:#0b0d14; --card:#121522; --card2:#171b2b; --well:#0f1220; --line:#21263a; --line2:#2c3350;
+  --text:#e8eaf2; --dim:#9097ae; --faint:#5d6380; --accent:#8aa4ff; --gold:#f2c14e; --goldbg:#2a2210;
+  --S:#ff6b6b; --A:#ffad4d; --B:#f2dc5d; --C:#7ee081;
+  --c1:#8c96a3; --c2:#27b36a; --c3:#2f86d6; --c4:#a855e8; --c5:#eda725;
+  --good:#6fdc8c; --bad:#ff8686;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:13px/1.35 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;overflow:hidden;user-select:none}
+::-webkit-scrollbar{width:5px} ::-webkit-scrollbar-thumb{background:#262c44;border-radius:3px} ::-webkit-scrollbar-track{background:transparent}
+button{font:inherit}
+
+/* top bar */
+.top{padding:9px 10px 7px;border-bottom:1px solid var(--line);background:#0e111b}
+.tools{display:flex;gap:5px;align-items:center}
+.search{flex:1;position:relative}
+.search input{width:100%;background:var(--well);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 9px 6px 27px;font-size:12.5px;outline:none}
+.search input:focus{border-color:#3b4a85}
+.search svg{position:absolute;left:9px;top:50%;transform:translateY(-50%);width:12px;height:12px;stroke:var(--faint)}
+.ib{width:29px;height:29px;display:grid;place-items:center;background:var(--well);border:1px solid var(--line);color:var(--dim);border-radius:8px;cursor:pointer;font-size:13px;padding:0}
+.ib:hover{color:var(--text);border-color:var(--line2)}
+.ib.on{color:var(--gold);border-color:#5e4b1c;background:var(--goldbg)}
+.meta{margin-top:6px;color:var(--faint);font-size:10.5px;display:flex;gap:6px}
+.meta .dot{opacity:.5}
+.meta .help{margin-left:auto;cursor:help}
+
+body{max-width:520px;margin:0 auto;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+main{height:calc(100% - 70px);overflow-y:auto;padding:8px 8px 24px}
+
+/* comp card */
+.card{background:var(--card);border:1px solid var(--line);border-radius:11px;margin-bottom:7px;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.card:hover{border-color:var(--line2)}
+.card.pinned{border-color:#6e5820;box-shadow:inset 3px 0 0 var(--gold),0 0 16px #f2c14e14}
+.card.open{border-color:#3a4c94}
+.card.pinned.open{border-color:#a8842a}
+.head{display:flex;gap:9px;padding:9px 9px 0;cursor:pointer}
+.tier{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-weight:800;font-size:12.5px;color:#14141a;flex:none;margin-top:1px}
+.title{flex:1;min-width:0}
+.name{font-weight:650;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:6px}
+.name .rk{color:var(--faint);font-weight:500;font-size:11px}
+.sub{color:var(--dim);font-size:11px;margin-top:1px;white-space:nowrap}
+.sub b{color:var(--text);font-weight:600}
+.sub .sep{color:var(--faint);margin:0 4px}
+.tags{display:flex;gap:4px;align-items:flex-start;flex:none}
+.tag{font-size:10.5px;color:var(--dim);background:var(--card2);border:1px solid var(--line);border-radius:5px;padding:1px 6px;white-space:nowrap}
+.tag.Easy{color:var(--good)} .tag.Medium{color:#ffc965} .tag.Hard{color:var(--bad)}
+.pin{background:none;border:none;color:var(--faint);font-size:15px;cursor:pointer;padding:0 0 0 2px;line-height:18px}
+.pin:hover,.pinned .pin{color:var(--gold)}
+
+.units{display:flex;flex-wrap:wrap;gap:5px;padding:9px 9px 4px}
+.u{position:relative;width:37px;height:37px;border-radius:8px;border:2px solid var(--c1);background:#1d2030 center/cover no-repeat;flex:none}
+.k1{--k:var(--c1)} .k2{--k:var(--c2)} .k3{--k:var(--c3)} .k4{--k:var(--c4)} .k5{--k:var(--c5)}
+.u,.mini{border-color:var(--k,var(--c1))}
+.u .st{position:absolute;top:-8px;left:50%;transform:translateX(-50%);font-size:8.5px;color:var(--gold);text-shadow:0 0 3px #000,0 0 3px #000;letter-spacing:-1px}
+.u .its{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);display:flex}
+.u .its i{width:13px;height:13px;border-radius:3px;background:#111 center/cover;border:1px solid #000}
+
+.foot{display:flex;align-items:center;gap:6px;padding:7px 9px 8px}
+.traits{display:flex;gap:3px;flex-wrap:wrap;flex:1;min-width:0}
+.tr{display:inline-flex;align-items:center;gap:2px;border-radius:5px;padding:1px 5px 1px 2px;font-size:10.5px;font-weight:700;color:#15151a}
+.tr img{width:14px;height:14px;filter:brightness(0)}
+.s1{background:#a5714a} .s2{background:#aeb8c3} .s3,.s4,.s6{background:#e4b448} .s5{background:linear-gradient(90deg,#7df,#f9c,#ff9)}
+.rbtn{display:flex;align-items:center;gap:4px;background:var(--card2);border:1px solid var(--line);color:var(--dim);border-radius:7px;padding:3px 8px;font-size:11px;cursor:pointer;flex:none}
+.rbtn:hover{color:var(--text);border-color:var(--line2)}
+.rbtn.on{color:var(--accent);border-color:#34428a}
+.rbtn .chev{transition:transform .15s;font-size:9px}
+.rbtn.on .chev{transform:rotate(180deg)}
+
+/* route dropdown */
+.route{margin:0 9px 9px;background:var(--well);border:1px solid var(--line);border-radius:9px;padding:6px 4px}
+.step{display:grid;grid-template-columns:34px 38px 58px 1fr;align-items:center;gap:6px;padding:4px 6px;border-radius:7px}
+.step + .step{border-top:1px solid #181c2c}
+.step.rd{background:linear-gradient(90deg,#2a2210,transparent 80%);border-top-color:transparent}
+.lv{width:30px;height:20px;border-radius:6px;background:var(--card2);border:1px solid var(--line2);display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--accent)}
+.rd .lv{color:var(--gold);border-color:#6e5820}
+.when{font-size:11.5px;color:var(--text);font-variant-numeric:tabular-nums}
+.when.std{color:var(--faint)}
+.rolls{font-size:10.5px;color:var(--faint);white-space:nowrap}
+.rd .rolls{color:var(--gold);font-weight:650}
+.sb{display:flex;gap:2px;flex-wrap:wrap}
+.sb .mini{width:22px;height:22px;border-width:1.5px;border-radius:5px}
+.rnote{color:var(--faint);font-size:10.5px;padding:5px 7px 1px}
+
+/* detail */
+.detail{border-top:1px solid var(--line);background:#0e1120;padding:8px 9px 10px}
+.seg{display:flex;background:var(--well);border:1px solid var(--line);border-radius:8px;padding:2px;margin-bottom:9px}
+.seg div{flex:1;text-align:center;padding:4px 0;font-size:11.5px;color:var(--dim);border-radius:6px;cursor:pointer}
+.seg div:hover{color:var(--text)}
+.seg div.on{background:var(--card2);color:var(--text);box-shadow:0 0 0 1px var(--line2)}
+.h6{color:var(--faint);font-size:10px;text-transform:uppercase;letter-spacing:.9px;margin:10px 0 6px}
+.h6:first-child{margin-top:2px}
+.row{display:flex;align-items:center;gap:5px;margin-bottom:5px}
+.row .r{margin-left:auto;color:var(--dim);font-size:11px;text-align:right;white-space:nowrap}
+.mini{width:27px;height:27px;border-radius:6px;border:2px solid var(--c1);background:#1d2030 center/cover;flex:none}
+.item{width:24px;height:24px;border-radius:5px;background:#111 center/cover;border:1px solid #000;flex:none}
+.good{color:var(--good)} .bad{color:var(--bad)}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{background:var(--well);border:1px solid var(--line);border-radius:6px;padding:3px 7px;font-size:11px;color:var(--dim)}
+.chip b{color:var(--text)}
+.hex{margin:2px auto 0;width:max-content}
+.hrow{display:flex;gap:4px;margin-bottom:-7px}
+.hrow.off{margin-left:22px}
+.h{width:40px;height:46px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:#1c2134;display:grid;place-items:center}
+.h.fill{background:var(--k)}
+.h div{width:35px;height:41px;clip-path:inherit;background:#222 center/cover}
+.hint{color:var(--faint);font-size:10px;text-align:center;margin-top:12px}
+.loading,.err{color:var(--faint);padding:14px;text-align:center;font-size:12px}
+.err{color:var(--bad)}
+
+/* modes */
+.compact .units .its,.compact .sub{display:none}
+.compact .u{width:30px;height:30px;border-radius:7px}
+.compact .units{padding-top:7px}
+.focus .card:not(.open){display:none}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="tools">
+    <div class="search"><svg viewBox="0 0 16 16" fill="none" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg><input id="q" placeholder="Unit, trait or comp" spellcheck="false"></div>
+    <button class="ib" id="bPinned" title="Pinned only">★</button>
+    <button class="ib" id="bFocus" title="Focus: only the open comp">◎</button>
+    <button class="ib" id="bCompact" title="Compact rows">☰</button>
+    <button class="ib" id="bRefresh" title="Refresh from MetaTFT">⟳</button>
+  </div>
+  <div class="meta"><span id="meta">loading…</span><span class="help" title="Click a comp for its breakdown&#10;Route ▾ shows the levelling route&#10;☆ pins a comp to the top&#10;Esc clears&#10;Data: MetaTFT (not affiliated)">?</span></div>
+</div>
+<main id="list"></main>
+<script>
+// Browser port of tft_overlay.py's data processing (MetaTFT public feeds, CORS-enabled).
+const API = 'https://api-hc.metatft.com/tft-comps-api';
+const RANKS = 'CHALLENGER,DIAMOND,EMERALD,GRANDMASTER,MASTER';
+const TOP_N = 30, MIN_GAMES = 300;
+const _mem = {}; let _ctx = {};
+
+async function fetchJSON(url, key, maxAgeMs, force){
+  const hit = _mem[key];
+  if (!force && hit && Date.now() - hit.t < maxAgeMs) return hit.d;
+  const r = await fetch(url, {cache: force ? 'reload' : 'default'});
+  if (!r.ok) { if (hit) return hit.d; throw new Error('MetaTFT returned ' + r.status); }
+  const d = await r.json(); _mem[key] = {t: Date.now(), d}; return d;
+}
+
+const pretty = a => a.replace('DA_','').replace('TFT_','').replace(/\d/g,'').replace(/_/g,' ').trim();
+
+async function lookup(set){
+  if (_ctx.L && _ctx.L.set === set) return _ctx.L;
+  const raw = await fetchJSON(`https://data.metatft.com/lookups/${set}_latest_en_us.json`, 'lookup_'+set, 12*3600e3);
+  const U = {}, T = {}, I = {};
+  for (const u of raw.units || []) {
+    const rec = {name: u.name || u.apiName, cost: u.cost || 0, traits: u.traitApiNames || []};
+    for (const k of [u.apiName, ...(u.assetNames || [])]) U[k] = rec;
+  }
+  for (const t of raw.traits || []) T[t.apiName] = {name: t.name || t.apiName, type: t.type,
+    styles: (t.effects||[]).map(e=>e.style), mins: (t.effects||[]).map(e=>e.minUnits)};
+  for (const it of [...(raw.items||[]), ...(raw.augments||[])]) I[it.apiName] = it.name || it.apiName;
+  return _ctx.L = {set, U, T, I};
+}
+
+const unitObj = (api, U, stars) => ({id: api, name: U[api]?.name || pretty(api), cost: U[api]?.cost || 0, star: !!stars && stars.has(api)});
+
+function traitList(str, T, ids, U){
+  const out = [];
+  for (const tok of str.replace(/&/g, ',').split(',').map(s=>s.trim()).filter(Boolean)) {
+    const i = tok.lastIndexOf('_'), api = tok.slice(0, i), lvlS = tok.slice(i+1);
+    const t = T[api]; if (!t || t.type === 'unique' || !/^\d+$/.test(lvlS)) continue;
+    const lvl = +lvlS;
+    const style = (lvl > 0 && lvl <= t.styles.length ? t.styles[lvl-1] : 1) || 1;
+    let n = ids.filter(u => (U[u]?.traits || []).includes(api)).length;
+    if (!n && lvl > 0 && lvl <= t.mins.length) n = t.mins[lvl-1];
+    out.push({id: api, name: t.name, n, style});
+  }
+  return out.sort((a,b) => b.style - a.style || b.n - a.n);
+}
+
+const difficulty = v => v == null ? '' : v < -0.05 ? 'Easy' : v > 0.1 ? 'Hard' : 'Medium';
+
+function compName(c, U, T, I){
+  return (c.name || []).map(n => n.type === 'trait' && T[n.name] ? T[n.name].name : U[n.name] ? U[n.name].name : I[n.name] || pretty(n.name)).join(' ') || 'Comp';
+}
+
+async function getComps(force){
+  const data = (await fetchJSON(`${API}/comps_data?queue=1100`, 'comps_data', 15*60e3, force)).results.data;
+  const stats = await fetchJSON(`${API}/comps_stats?queue=1100&patch=current&days=1&rank=${RANKS}&permit_filter_adjustment=true`, 'comps_stats', 15*60e3, force);
+  const set = data.tft_set || 'TFTSet19';
+  const {U, T, I} = await lookup(set);
+  const details = data.cluster_details;
+  const total = stats.results.filter(r => r.cluster === '').reduce((s, r) => s + (r.places||[0]).reduce((a,b)=>a+b,0), 0)
+    || stats.filter_adjustment?.sample_size || 1;
+  const names = {}, comps = [];
+  for (const r of stats.results) {
+    const cid = String(r.cluster); const c = details[cid];
+    if (!cid || !c) continue;
+    names[cid] = compName(c, U, T, I);
+    const p = r.places.slice(0, 8), n = p.reduce((a,b)=>a+b,0);
+    if (n < MIN_GAMES) continue;
+    const avg = p.reduce((s,x,i)=>s+(i+1)*x,0) / n;
+    const stars = new Set(c.stars || []);
+    const ids = (c.units_string || '').split(',').map(s=>s.trim()).filter(Boolean);
+    const carries = [];
+    for (const b of (c.builds || []).slice(0,4))
+      if (ids.includes(b.unit) && !carries.some(x=>x.unit===b.unit))
+        carries.push({unit: b.unit, items: (b.buildName||[]).map(i => ({id: i, name: I[i] || pretty(i)}))});
+    const cIds = carries.map(x=>x.unit);
+    ids.sort((a,b) => ((cIds.includes(a)?cIds.indexOf(a):99) - (cIds.includes(b)?cIds.indexOf(b):99)) || ((U[b]?.cost||0) - (U[a]?.cost||0)));
+    comps.push({id: cid, name: names[cid], avg: +avg.toFixed(2), top4: (p[0]+p[1]+p[2]+p[3])/n, win: p[0]/n,
+      pick: +(n*8/total).toFixed(2), games: n, level: c.levelling || '', difficulty: difficulty(c.difficulty),
+      units: ids.map(u => unitObj(u, U, stars)), traits: traitList(c.traits_string || '', T, ids, U), carries});
+  }
+  comps.sort((a,b) => a.avg - b.avg);
+  comps.forEach((c,i) => { const a = c.avg; c.tier = a <= 4.25 ? 'S' : a <= 4.42 ? 'A' : a <= 4.6 ? 'B' : 'C'; c.rank = i+1; });
+  _ctx.names = names; _ctx.set = set; _ctx.cluster = data.cluster_id;
+  const rp = stats.resolved_patch || {};
+  return {comps: comps.slice(0, TOP_N), updated: stats.updated, games: total, patch: (rp.patch||'') + (rp.b_patch_version||''), set};
+}
+
+async function getDetail(cid){
+  try {
+    if (!_ctx.cluster) await getComps();
+    const d = (await fetchJSON(`${API}/comp_details?comp=${cid}&cluster_id=${_ctx.cluster}`, 'detail_'+cid, 30*60e3)).results;
+    const {U, T, I} = await lookup(_ctx.set);
+    const names = _ctx.names, opts = d.options || {};
+    const byCost = ids => [...ids].sort((a,b) => (U[b]?.cost||0) - (U[a]?.cost||0));
+    const boards = {};
+    for (const [lvl, list] of Object.entries(opts)) {
+      if (!list?.length) continue;
+      boards[lvl] = [...list].sort((a,b)=>(b.score||0)-(a.score||0)).slice(0,3).map(o => {
+        const ids = o.units_list.split('&');
+        return {avg: o.avg, games: o.count, units: byCost(ids).map(u=>unitObj(u,U)), traits: traitList(o.traits_list||'', T, ids, U)};
+      });
+    }
+    let main = null;
+    for (const lvl of ['8','9','7','10']) if (opts[lvl]?.length) { main = opts[lvl].reduce((a,b)=>b.count>a.count?b:a).units_list.split('&'); break; }
+    const pos = d.positioning?.units || {}, taken = new Set(), board = [];
+    const best = u => Math.max(0, ...(pos[u]?.positions||[]).map(p=>p.count));
+    for (const u of [...(main||[])].sort((a,b)=>best(b)-best(a)))
+      for (const p of pos[u]?.positions || []) { const cell = +p.cell.split('_')[1]; if (!taken.has(cell)) { taken.add(cell); board.push({cell, ...unitObj(u,U)}); break; } }
+    const bu = {};
+    for (const b of d.builds || []) if (b.count >= 40) (bu[b.unit] ||= []).push(b);
+    const items = Object.entries(bu).map(([u, bl]) => { bl.sort((a,b)=>b.count-a.count);
+      return {unit: unitObj(u,U), total: bl.reduce((s,b)=>s+b.count,0), builds: bl.slice(0,3).map(b => ({items: b.buildName.map(i=>({id:i,name:I[i]||pretty(i)})), avg: b.avg, games: b.count}))}; })
+      .sort((a,b)=>b.total-a.total).slice(0,6);
+    const topItems = (d.itemNames||[]).slice(0,10).map(it => ({id: it.itemNames, name: I[it.itemNames]||pretty(it.itemNames), avg: it.avg}));
+    const stars = [];
+    for (const us of d.unit_stats || []) { const t3 = (us.tiers||[]).find(t=>t.tier===3);
+      if (t3 && t3.pcnt >= 0.25 && us.pcnt >= 0.5) stars.push({...unitObj(us.unit,U), rate: t3.pcnt}); }
+    stars.sort((a,b)=>b.rate-a.rate);
+    const finals = (d.final_levels||[]).filter(f=>f.count>=50).map(f=>({level:+f.level, avg:f.avg})).sort((a,b)=>a.level-b.level);
+    const counters = (d.counters||[]).filter(c => String(c.against) !== String(cid) && names[String(c.against)])
+      .slice(0,4).map(c => ({name: names[String(c.against)], delta: c.place_change}));
+    const augments = (d.augments||[]).filter(a=>a.aug).slice(0,8).map(a=>({name: I[a.aug]||pretty(a.aug), avg: a.avg}));
+    // levelling route
+    const when = {}; for (const l of d.levels||[]) when[+l.level] = l.stage ? `${l.stage}-${l.round}` : null;
+    const rolls = {}; for (const [lvl, r] of Object.entries(d.rerolls||{})) if (/^\d+$/.test(lvl) && +lvl >= 3 && r.matches >= 30 && r.rerolls > 0) rolls[+lvl] = r.rerolls / r.matches;
+    const early = d.early_options || {};
+    const lvls = [...new Set([...Object.keys(when).map(Number), ...Object.keys(rolls).map(Number).filter(k=>k>=4)])].filter(l=>l>=4).sort((a,b)=>a-b);
+    const route = lvls.map(lvl => {
+      let ids = null; const src = early[lvl] || [];
+      if (src.length) ids = src.reduce((a,b)=>b.count>a.count?b:a).unit_list.split('&');
+      else if (opts[lvl]?.length) ids = opts[lvl].reduce((a,b)=>b.count>a.count?b:a).units_list.split('&');
+      return {level: lvl, when: when[lvl] || null, rolls: rolls[lvl] || 0, units: byCost(ids||[]).map(u=>unitObj(u,U))};
+    });
+    if (route.length) { const big = route.reduce((a,b)=>b.rolls>a.rolls?b:a); if (big.rolls >= 8) big.rolldown = true; }
+    return {boards, board, items, topItems, stars: stars.slice(0,5), finals, counters, augments, route};
+  } catch(e) { return {error: 'Could not load breakdown (' + e.message + ')'}; }
+}
+
+const CDN = (kind, id, w=48) => `https://cdn.metatft.com/cdn-cgi/image/width=${w},height=${w},format=auto/https://cdn.metatft.com/file/metatft/${kind}/${id.toLowerCase()}.png`;
+const $ = s => document.querySelector(s);
+const S = JSON.parse(localStorage.getItem('tftov') || '{}');
+S.pins ??= []; S.routes ??= []; S.compact ??= false; S.pinnedOnly ??= false; S.focus ??= false; S.open ??= null; S.tab ??= 'board';
+if (!['board','items','boards','more'].includes(S.tab)) S.tab = 'board';
+const save = () => localStorage.setItem('tftov', JSON.stringify(S));
+let DATA = null; const DET = {};
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const unit = (u, its=[]) => `<div class="u k${u.cost||1}" title="${esc(u.name)}" style="background-image:url('${CDN('champions',u.id)}')">${u.star?'<span class="st">★★★</span>':''}${its.length?`<span class="its">${its.map(i=>`<i title="${esc(i.name)}" style="background-image:url('${CDN('items',i.id,26)}')"></i>`).join('')}</span>`:''}</div>`;
+const mini = u => `<div class="mini k${u.cost||1}" title="${esc(u.name)}" style="background-image:url('${CDN('champions',u.id,32)}')"></div>`;
+const item = i => `<div class="item" title="${esc(i.name)}" style="background-image:url('${CDN('items',i.id,32)}')"></div>`;
+const trait = t => `<span class="tr s${t.style}" title="${esc(t.name)}"><img src="${CDN('traits',t.id,28)}" onerror="this.remove()">${t.n}</span>`;
+const pct = x => Math.round(x*100)+'%';
+
+function routeHTML(c){
+  const d = DET[c.id];
+  if (!d) return '<div class="loading">Loading route…</div>';
+  if (d.error || !d.route?.length) return `<div class="err">${esc(d.error || 'No route data')}</div>`;
+  const rd = d.route.find(s => s.rolldown);
+  return d.route.map(s => `<div class="step${s.rolldown?' rd':''}">
+      <span class="lv">Lv${s.level}</span>
+      <span class="when${s.when?'':' std'}">${s.when || (s.level <= 4 ? 'std' : 'late')}</span>
+      <span class="rolls">${s.rolldown ? 'Roll down' : (s.rolls >= 2 ? `~${Math.round(s.rolls)} rolls` : 'econ')}</span>
+      <span class="sb">${s.units.map(mini).join('')}</span>
+    </div>`).join('') +
+    `<div class="rnote">${rd ? `Main roll: <b style="color:var(--gold)">Lv${rd.level}${rd.when?' @ '+rd.when:''}</b>, ~${Math.round(rd.rolls)} rolls (${Math.round(rd.rolls)*2}g). ` : ''}Timings are when most players hit each level.</div>`;
+}
+
+function cardHTML(c){
+  const pinned = S.pins.includes(c.id), open = S.open === c.id, route = S.routes.includes(c.id);
+  const carry = Object.fromEntries(c.carries.map(x => [x.unit, x.items]));
+  return `<div class="card${pinned?' pinned':''}${open?' open':''}" data-id="${c.id}">
+    <div class="head" data-act="open">
+      <div class="tier" style="background:var(--${c.tier})">${c.tier}</div>
+      <div class="title">
+        <div class="name">${esc(c.name)} <span class="rk">#${c.rank}</span></div>
+        <div class="sub"><b>${c.avg.toFixed(2)}</b> avg<span class="sep">·</span><b>${pct(c.top4)}</b> top 4<span class="sep">·</span><b>${pct(c.win)}</b> win<span class="sep">·</span><b>${c.pick.toFixed(2)}</b> pick</div>
+      </div>
+      <div class="tags"><span class="tag">${esc(c.level)}</span>${c.difficulty?`<span class="tag ${c.difficulty}">${c.difficulty}</span>`:''}<button class="pin" data-act="pin" title="Pin / highlight">${pinned?'★':'☆'}</button></div>
+    </div>
+    <div class="units">${c.units.map(u => unit(u, carry[u.id]||[])).join('')}</div>
+    <div class="foot">
+      <div class="traits">${c.traits.slice(0,5).map(trait).join('')}</div>
+      <button class="rbtn${route?' on':''}" data-act="route">Route <span class="chev">▼</span></button>
+    </div>
+    ${route ? `<div class="route">${routeHTML(c)}</div>` : ''}
+    ${open ? `<div class="detail"><div class="seg">${[['board','Positioning'],['items','Items'],['boards','Boards'],['more','Matchups']].map(([k,l])=>`<div class="${S.tab===k?'on':''}" data-tab="${k}">${l}</div>`).join('')}</div>${paneHTML(c)}</div>` : ''}
+  </div>`;
+}
+
+function paneHTML(c){
+  const d = DET[c.id];
+  if (!d) return '<div class="loading">Loading breakdown…</div>';
+  if (d.error) return `<div class="err">${esc(d.error)}</div>`;
+  if (S.tab === 'board') {
+    const at = Object.fromEntries(d.board.map(b => [b.cell, b]));
+    let rows = '';
+    for (let r = 3; r >= 0; r--) {
+      rows += `<div class="hrow${r%2?'':' off'}">`;
+      for (let col = 0; col < 7; col++) {
+        const u = at[r*7+col+1];
+        rows += u ? `<div class="h fill k${u.cost||1}" title="${esc(u.name)}"><div style="background-image:url('${CDN('champions',u.id)}')"></div></div>` : '<div class="h"></div>';
+      }
+      rows += '</div>';
+    }
+    const star = d.stars.length ? `<div class="h6">3-star targets</div>${d.stars.map(s=>`<div class="row">${mini(s)}<span>${esc(s.name)}</span><span class="r">3★ in <b>${Math.round(s.rate*100)}%</b> of games</span></div>`).join('')}` : '';
+    return `<div class="hex">${rows}</div><div class="hint">Level 8 board · front row on top</div>${star}`;
+  }
+  if (S.tab === 'items') {
+    const top = `<div class="h6">Best items in this comp</div><div class="row" style="flex-wrap:wrap;gap:4px">${d.topItems.map(item).join('')}</div>`;
+    const per = d.items.map(x => `<div class="h6">${esc(x.unit.name)}</div>${x.builds.map(b=>`<div class="row">${mini(x.unit)}${b.items.map(item).join('')}<span class="r"><b class="${b.avg<=c.avg?'good':''}">${b.avg.toFixed(2)}</b> avg · ${b.games.toLocaleString()}</span></div>`).join('')}`).join('');
+    return top + per;
+  }
+  if (S.tab === 'boards') {
+    const boards = Object.keys(d.boards).sort((a,b)=>a-b).map(lvl => d.boards[lvl].map((b,i) => `
+      <div class="h6">Level ${lvl}${i?' · alt':''} <span style="float:right;text-transform:none;letter-spacing:0">${b.avg.toFixed(2)} avg</span></div>
+      <div class="row" style="flex-wrap:wrap">${b.units.map(mini).join('')}</div>
+      ${i?'':`<div class="row" style="flex-wrap:wrap;gap:3px">${b.traits.slice(0,6).map(trait).join('')}</div>`}`).join('')).join('');
+    const fin = d.finals.length ? `<div class="h6">Avg place by final level</div><div class="chips">${d.finals.map(f=>`<span class="chip">Lv${f.level} <b class="${f.avg<=4?'good':'bad'}">${f.avg.toFixed(2)}</b></span>`).join('')}</div>` : '';
+    return boards + fin;
+  }
+  const ctr = d.counters.length ? `<div class="h6">Tough matchups</div>${d.counters.map(x=>`<div class="row"><span>${esc(x.name)}</span><span class="r bad">+${x.delta.toFixed(2)} place</span></div>`).join('')}<div class="hint" style="text-align:left;margin-top:2px">How much worse this comp places when that one is in the lobby.</div>` : '';
+  const aug = d.augments.length ? `<div class="h6">Augments</div>${d.augments.map(a=>`<div class="row"><span>${esc(a.name)}</span><span class="r">${a.avg.toFixed(2)}</span></div>`).join('')}` : '';
+  return `<div class="h6">Sample</div><div class="chips"><span class="chip">Games <b>${c.games.toLocaleString()}</b></span><span class="chip">Rank <b>#${c.rank}</b></span><span class="chip">Top 4 <b>${pct(c.top4)}</b></span><span class="chip">Win <b>${pct(c.win)}</b></span></div>${ctr}${aug}`;
+}
+
+function render(){
+  document.body.classList.toggle('compact', S.compact);
+  document.body.classList.toggle('focus', S.focus && !!S.open);
+  $('#bCompact').classList.toggle('on', S.compact); $('#bPinned').classList.toggle('on', S.pinnedOnly); $('#bFocus').classList.toggle('on', S.focus);
+  if (!DATA) return;
+  const q = $('#q').value.trim().toLowerCase();
+  let comps = DATA.comps.filter(c => !q || c.name.toLowerCase().includes(q) || c.units.some(u=>u.name.toLowerCase().includes(q)) || c.traits.some(t=>t.name.toLowerCase().includes(q)));
+  if (S.pinnedOnly) comps = comps.filter(c => S.pins.includes(c.id));
+  comps.sort((a,b) => (S.pins.includes(b.id) - S.pins.includes(a.id)) || a.avg - b.avg);
+  const scroll = $('#list').scrollTop;
+  $('#list').innerHTML = comps.map(cardHTML).join('') || `<div class="loading">${S.pinnedOnly ? 'No pinned comps yet. Tap ☆ on a comp.' : 'No comps match.'}</div>`;
+  $('#list').scrollTop = scroll;
+}
+
+async function loadDetail(id){
+  if (id in DET) return;
+  DET[id] = null;
+  try { DET[id] = await getDetail(id); }
+  catch(e){ DET[id] = {error: 'Could not load breakdown'}; }
+  render();
+}
+
+async function load(refresh){
+  $('#meta').textContent = 'loading…';
+  try {
+    DATA = await getComps(refresh);
+    if (refresh) for (const k in DET) delete DET[k];
+    const mins = Math.max(0, Math.round((Date.now() - DATA.updated)/60000));
+    $('#meta').innerHTML = `Patch ${esc(DATA.patch)} <span class="dot">·</span> Emerald+ <span class="dot">·</span> ${Math.round(DATA.games/1000)}k games <span class="dot">·</span> ${mins<1?'just now':mins+'m ago'}`;
+    const ids = new Set(DATA.comps.map(c=>c.id));
+    if (S.open && !ids.has(S.open)) S.open = null;
+    S.routes = S.routes.filter(id => ids.has(id));
+    [S.open, ...S.routes].filter(Boolean).forEach(loadDetail);
+    render();
+  } catch(e){ $('#meta').textContent = 'offline'; $('#list').innerHTML = `<div class="err">Couldn't reach MetaTFT.<br>${esc(e.message||'')}</div>`; }
+}
+
+$('#list').addEventListener('click', e => {
+  const card = e.target.closest('.card'); if (!card) return;
+  const id = card.dataset.id, act = e.target.closest('[data-act]')?.dataset.act, tab = e.target.closest('[data-tab]')?.dataset.tab;
+  if (act === 'pin') S.pins = S.pins.includes(id) ? S.pins.filter(x=>x!==id) : [...S.pins, id];
+  else if (act === 'route') { S.routes = S.routes.includes(id) ? S.routes.filter(x=>x!==id) : [...S.routes, id]; loadDetail(id); }
+  else if (tab) S.tab = tab;
+  else if (act === 'open') { S.open = S.open === id ? null : id; if (S.open) loadDetail(id); }
+  else return;
+  save(); render();
+});
+$('#q').addEventListener('input', render);
+$('#bCompact').onclick = () => { S.compact = !S.compact; save(); render(); };
+$('#bPinned').onclick = () => { S.pinnedOnly = !S.pinnedOnly; save(); render(); };
+$('#bFocus').onclick = () => { S.focus = !S.focus; save(); render(); };
+$('#bRefresh').onclick = () => load(true);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { $('#q').value=''; if (S.focus) S.focus=false; else { S.open=null; S.routes=[]; } save(); render(); } });
+load(false);
+setInterval(() => load(false), 30*60*1000);
+</script>
+</body>
+</html>
