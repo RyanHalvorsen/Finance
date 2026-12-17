@@ -1,0 +1,933 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily Market Outlook - Thu Dec 17, 2026 (pre-market)</title>
+<style>
+/* ---------- THEMES ---------- */
+body.midnight{--page:#000;--deck:#050506;--panel:#0c0c0e;--panel2:#111114;--line:#1d1d22;--grid:#17171b;
+--text:#ededf0;--soft:#c4c4cc;--muted:#7c7c86;--accent:#5eead4;--accentSoft:rgba(94,234,212,.12);
+--up:#34d399;--down:#f87171;--warn:#fbbf24;--takeBg:#07201d;--takeLine:#115e56;--takeHead:#5eead4;
+--numFont:"Segoe UI",system-ui,sans-serif;--headFont:"Segoe UI",system-ui,sans-serif;--radius:10px;--glow:none;--deckBg:var(--deck)}
+body.terminal{--page:#000;--deck:#030405;--panel:#080a0b;--panel2:#0c0f10;--line:#1c2621;--grid:#121a16;
+--text:#e6e8e1;--soft:#b9c0b4;--muted:#6f7c72;--accent:#ffb000;--accentSoft:rgba(255,176,0,.12);
+--up:#3ddc84;--down:#ff5f5f;--warn:#ffb000;--takeBg:#1a1300;--takeLine:#5c4300;--takeHead:#ffb000;
+--numFont:Consolas,"Cascadia Mono","Courier New",monospace;--headFont:Consolas,"Cascadia Mono",monospace;--radius:3px;--glow:none;--deckBg:var(--deck)}
+body.graphite{--page:#020205;--deck:#08090e;--panel:rgba(255,255,255,.035);--panel2:rgba(255,255,255,.05);--line:rgba(255,255,255,.075);--grid:rgba(255,255,255,.05);
+--text:#f2f3f8;--soft:#c3c7d4;--muted:#848a9c;--accent:#a78bfa;--accentSoft:rgba(167,139,250,.14);
+--up:#4ade80;--down:#fb7185;--warn:#fbbf24;--takeBg:rgba(124,58,237,.16);--takeLine:rgba(167,139,250,.35);--takeHead:#c4b5fd;
+--numFont:"Segoe UI",system-ui,sans-serif;--headFont:"Segoe UI",system-ui,sans-serif;--radius:14px;
+--glow:0 0 0 1px rgba(255,255,255,.02),0 8px 30px rgba(0,0,0,.45);
+--deckBg:radial-gradient(1200px 600px at 15% -10%,rgba(124,58,237,.16),transparent 60%),radial-gradient(900px 500px at 100% 110%,rgba(56,189,248,.08),transparent 60%),#08090e}
+
+/* ---------- LAYOUT ---------- */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--page);font-family:"Segoe UI",system-ui,sans-serif;color:var(--text);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.slide{width:1600px;height:900px;background:var(--deckBg);padding:22px 26px 14px;display:flex;flex-direction:column;
+transform-origin:center center;border-radius:6px;border:1px solid var(--line);position:relative}
+@media print{@page{size:1600px 900px;margin:0}.slide{transform:none!important;border-radius:0}.switch{display:none}}
+.num{font-family:var(--numFont);font-variant-numeric:tabular-nums}
+.hdr{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:14px}
+.hdr h1{font-family:var(--headFont);font-size:30px;font-weight:800;letter-spacing:-.5px}
+.hdr h1 span{color:var(--accent)}
+.terminal .hdr h1{font-size:26px;letter-spacing:1px;text-transform:uppercase}
+.hdr .sub{color:var(--muted);font-size:13px;margin-top:2px}
+.kpis{display:flex;gap:8px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:7px 14px;min-width:122px;box-shadow:var(--glow)}
+.kpi b{display:block;font-size:22px;font-weight:800;line-height:1.1;font-family:var(--numFont)}
+.kpi small{color:var(--muted);font-size:11px}
+.dn{color:var(--down)}.wn{color:var(--warn)}.upc{color:var(--up)}
+.body{flex:1;display:grid;grid-template-columns:700px 1fr;gap:14px;min-height:0}
+.col{display:flex;flex-direction:column;gap:12px;min-height:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;box-shadow:var(--glow)}
+.panel h2,.d h3{font-family:var(--headFont)}
+.panel h2{font-size:12.5px;letter-spacing:.4px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:baseline;color:var(--text)}
+.terminal .panel h2,.terminal .d h3{text-transform:uppercase;letter-spacing:1px;color:var(--accent);font-size:12px}
+.panel h2 small{color:var(--muted);font-weight:400;font-size:11px;text-transform:none;letter-spacing:0}
+
+/* chart */
+svg text{font-family:var(--numFont)}
+.grid line{stroke:var(--grid);stroke-width:1}
+.ax{fill:var(--muted);font-size:11px}
+.ref-rec{stroke:var(--up);stroke-width:1.25;stroke-dasharray:5 4;opacity:.8}
+.ref-ma{stroke:var(--muted);stroke-width:1.25;stroke-dasharray:2 4}
+.ref-cor{stroke:var(--down);stroke-width:1.25;stroke-dasharray:5 4;opacity:.85}
+.lab-rec{fill:var(--up);font-size:11px}.lab-ma{fill:var(--muted);font-size:11px}.lab-cor{fill:var(--down);font-size:11px}
+.ser{fill:none;stroke:var(--accent);stroke-width:2}
+.area{fill:url(#fade)}
+.dot{fill:var(--accent);stroke:var(--panel2);stroke-width:2;cursor:pointer}
+.dot.open{fill:var(--deck)}
+.vlab{fill:var(--text);font-size:12px;font-weight:700}
+#fadeTop{stop-color:var(--accent);stop-opacity:.22}#fadeBot{stop-color:var(--accent);stop-opacity:0}
+#tip{position:absolute;pointer-events:none;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 9px;
+font-size:12px;line-height:1.35;display:none;max-width:250px;z-index:5;color:var(--text);backdrop-filter:blur(8px)}
+
+.days{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.day{border-left:2px solid var(--down);padding:2px 0 2px 8px;font-size:11.5px;line-height:1.36;color:var(--soft)}
+.day b{display:block;font-size:12px;color:var(--text)}
+.day em{font-style:normal;color:var(--down);font-weight:700;font-family:var(--numFont)}
+
+.drv{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.d{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;font-size:13px;line-height:1.45;color:var(--soft);box-shadow:var(--glow)}
+.d h3{font-size:14px;margin-bottom:4px;color:var(--text)}
+.d h3 i{font-style:normal;color:var(--muted);font-weight:400;font-size:10.5px;margin-left:6px;text-transform:none;letter-spacing:0;
+border:1px solid var(--line);border-radius:999px;padding:0 6px}
+.d em{font-style:normal;font-weight:700;color:var(--text)}
+.flow{display:flex;gap:12px}
+.flow .f{flex:1;font-size:12.8px;line-height:1.45;color:var(--soft)}
+.flow h4{font-size:12px;margin-bottom:3px}.flow .up h4{color:var(--up)}.flow .dw h4{color:var(--down)}
+.street{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.street h4{font-size:12px;margin-bottom:4px}.street .bull h4{color:var(--up)}.street .bear h4{color:var(--down)}
+.q{font-size:12.5px;line-height:1.42;color:var(--soft);margin-bottom:5px}.q b{color:var(--text)}
+.take{background:var(--takeBg);border:1px solid var(--takeLine);border-radius:var(--radius);padding:11px 14px}
+.take h2{font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--takeHead);margin-bottom:4px;font-family:var(--headFont)}
+.take p{font-size:13px;line-height:1.45;font-weight:600;color:var(--text)}
+.take u{text-decoration-color:var(--accent);text-underline-offset:3px}
+.means{font-size:13px;line-height:1.5;color:var(--soft)}.means b{color:var(--text)}
+.xa{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.x{background:var(--panel2);border:1px solid var(--line);border-radius:calc(var(--radius) - 2px);padding:6px 8px}
+.x span{display:block;color:var(--muted);font-size:10.5px}
+.x b{display:block;font-family:var(--numFont);font-size:17px;font-weight:800;line-height:1.2}
+.x small{color:var(--muted);font-size:10px}
+.grow{flex:1}
+.take{display:flex;flex-direction:column;justify-content:center}
+.foot{display:flex;justify-content:space-between;color:var(--muted);font-size:10.5px;margin-top:8px}
+
+.switch{position:fixed;top:10px;right:12px;display:flex;gap:4px;z-index:10;font:12px "Segoe UI",sans-serif}
+.switch button{background:#111;color:#aaa;border:1px solid #333;border-radius:6px;padding:4px 10px;cursor:pointer}
+.switch button.on{color:#fff;border-color:#777}
+
+/* ---------- PAGE 2 + DECK ---------- */
+body.midnight{--look:#a3e635}body.terminal{--look:#c6e05a}body.graphite{--look:#a3e635}
+.slide{display:none}.slide.on{display:flex}
+.body2{flex:1;display:grid;grid-template-columns:1078px 1fr;gap:14px;min-height:0}
+.tbl{padding:8px 12px}
+.tbl .r{display:grid;grid-template-columns:20px 120px 92px 70px 58px 56px 56px 50px 1fr;align-items:center;gap:6px;
+height:27.6px;border-bottom:1px solid var(--grid);font-size:12.5px}
+.tbl .r:last-child{border-bottom:none}
+.tbl .h{height:22px;color:var(--muted);font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;border-bottom:1px solid var(--line)}
+.tbl .r.grp{border-top:1px solid var(--line)}
+.tbl .r:not(.h):hover{background:var(--accentSoft)}
+.rk{color:var(--muted);text-align:right;font-family:var(--numFont)}
+.rt{text-align:right;font-family:var(--numFont);font-variant-numeric:tabular-nums}
+.tk{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tk b{font-size:13px;margin-right:5px;font-family:var(--numFont)}.tk i{font-style:normal;color:var(--muted);font-size:10.5px}
+.cw{display:flex;align-items:center;gap:6px}.cw em{font-style:normal;font-weight:800;font-size:13px;font-family:var(--numFont)}
+.bar{height:10px;border-radius:3px}
+.bar.up{background:var(--up)}.bar.st{background:var(--muted)}.bar.dn{background:var(--down)}
+.mix{display:flex;flex-direction:column;gap:2px}
+.mb{display:flex;gap:1px;height:6px;width:62px;border-radius:3px;overflow:hidden}
+.mb s{display:block;text-decoration:none}.mb .b{background:var(--up)}.mb .h2{background:var(--warn)}.mb .s{background:var(--down)}
+.mix small{color:var(--muted);font-size:9.5px;line-height:1;font-family:var(--numFont)}
+.pos{color:var(--up);font-weight:700}.mild{color:var(--up);opacity:.75;font-weight:700}.flat{color:var(--muted);font-weight:700}.warn{color:var(--warn);font-weight:700}
+.mv{font-size:11.5px;font-weight:700;white-space:nowrap;font-family:var(--numFont)}.mv .u{color:var(--up)}.mv .dd{color:var(--down)}
+.pill{display:inline-block;border-radius:999px;padding:0 7px;color:#05070a;font-weight:800;font-size:11.5px;min-width:30px;text-align:center;font-family:var(--numFont)}
+.terminal .pill{border-radius:2px}
+.pill.prime{background:var(--up)}.pill.look{background:var(--look)}.pill.neutral{background:var(--warn)}.pill.caution{background:var(--down)}
+.why{color:var(--soft);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ins{display:flex;flex-direction:column;gap:10px;min-height:0}
+.ins .box{flex:1}
+.box h3{font-size:12.5px;margin-bottom:7px;letter-spacing:.3px;font-family:var(--headFont)}
+.terminal .box h3{text-transform:uppercase;letter-spacing:1px;font-size:11.5px}
+.box.good h3{color:var(--up)}.box.bad h3{color:var(--down)}.box.note h3{color:var(--warn)}
+.it{display:flex;gap:8px;font-size:12px;line-height:1.38;color:var(--soft);margin-bottom:7px}
+.it:last-child{margin-bottom:0}
+.it b.t{flex:0 0 48px;font-size:13px;color:var(--text);font-family:var(--numFont)}
+.it em{font-style:normal;font-weight:700;color:var(--text)}
+.legend{display:flex;gap:12px;align-items:center}.legend span{display:inline-flex;align-items:center;gap:4px}
+.legend i{display:inline-block;width:11px;height:7px;border-radius:2px}
+.nav{position:fixed;top:10px;left:12px;display:flex;gap:4px;z-index:10;font:12px "Segoe UI",sans-serif}
+.nav button{background:#111;color:#aaa;border:1px solid #333;border-radius:6px;padding:4px 12px;cursor:pointer}
+.nav button.on{color:#fff;border-color:#777}
+@media print{.slide{display:flex!important;page-break-after:always;transform:none!important}.nav{display:none}body{display:block}}
+
+/* ---------- PAGE 3 ---------- */
+.body3{flex:1;display:grid;grid-template-columns:900px 1fr;gap:14px;min-height:0}
+.lg{display:flex;gap:16px;font-size:11.5px;color:var(--soft);margin:2px 0 4px}
+.lg span{display:inline-flex;align-items:center;gap:6px}
+.lg i{display:inline-block;width:16px;height:3px;border-radius:2px}
+.sw-total{background:var(--accent)}.sw-eq{background:repeating-linear-gradient(90deg,var(--soft) 0 4px,transparent 4px 7px)}
+.sw-hit{width:9px!important;height:9px!important;border-radius:50%!important;background:var(--down)}
+.sw-call{background:var(--up);height:9px!important}.sw-put{background:var(--down);height:9px!important}
+#pcChart .gl{stroke:var(--grid)}#pcChart .ax,#volChart .ax{fill:var(--muted);font-size:11px}
+.l-total{fill:none;stroke:var(--accent);stroke-width:2}.l-eq{fill:none;stroke:var(--soft);stroke-width:1.75;stroke-dasharray:5 4}
+.avg-total{stroke:var(--accent);stroke-dasharray:3 5;opacity:.55}.avg-eq{stroke:var(--soft);stroke-dasharray:3 5;opacity:.45}
+.one{stroke:var(--warn);stroke-width:1.25;opacity:.8}
+.hit{fill:var(--down);stroke:var(--panel2);stroke-width:2}
+.dlab{fill:var(--text);font-size:11.5px;font-weight:700}.dlab2{fill:var(--soft);font-size:11px}
+.hz{fill:transparent;cursor:crosshair}
+.cross{stroke:var(--muted);stroke-width:1;opacity:0}
+.b-call{fill:var(--up)}.b-put{fill:var(--down)}
+.tip3{position:absolute;pointer-events:none;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:12px;line-height:1.4;display:none;z-index:5;color:var(--text);backdrop-filter:blur(8px);white-space:nowrap}
+.cards3{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.c3{font-size:12.5px;line-height:1.45;color:var(--soft)}
+.c3 h3{font-size:12.5px;color:var(--text);margin-bottom:3px;font-family:var(--headFont)}
+.c3 em{font-style:normal;font-weight:700;color:var(--text)}
+.t3{display:grid;grid-template-columns:62px repeat(7,1fr);gap:4px;font-size:12.5px;padding:6px 0;border-bottom:1px solid var(--grid);font-family:var(--numFont)}
+.t3:last-child{border-bottom:none}
+.t3.h{color:var(--muted);font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;border-bottom:1px solid var(--line);font-family:"Segoe UI",sans-serif}
+.t3.hot{background:var(--accentSoft)}
+.muted{color:var(--muted)}
+.guide{font-size:12px;line-height:1.45;color:var(--soft)}.guide b{color:var(--text)}
+#p3 .take p{font-size:13px}
+
+/* ---------- PAGE 1: OUTLOOK ---------- */
+.eyebrow{font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin-bottom:3px;font-family:var(--headFont)}
+#p1 .hdr{margin-bottom:12px}
+#p1 .hdr h1{font-size:28px}
+.terminal #p1 .hdr h1{font-size:23px}
+.regime{border:1px solid var(--down);background:color-mix(in srgb,var(--down) 14%,transparent);border-radius:var(--radius);padding:8px 18px;text-align:center}
+.regime b{display:block;font-size:22px;letter-spacing:2px;color:var(--down);font-family:var(--numFont)}
+.regime small{color:var(--soft);font-size:11.5px}
+.strip{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:12px}
+.kp{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:7px 12px;box-shadow:var(--glow)}
+.kp span{display:block;font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+.kp b{display:block;font-size:23px;font-weight:800;line-height:1.15}
+.kp b em{font-style:normal}
+.kp small{display:block;color:var(--muted);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kp small em{font-style:normal;font-weight:700}
+.grid1{flex:1;display:grid;grid-template-columns:614px 450px 1fr;gap:14px;min-height:0}
+.why1{font-size:13.5px;line-height:1.5;color:var(--soft);margin-bottom:11px}
+.why1:last-child{margin-bottom:0}
+.why1 b{color:var(--text)}
+.gscale{display:grid;grid-template-columns:118px 52px 1fr 66px;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:2px}
+.gsl{display:flex;justify-content:space-between;margin:0 10px}.gsl em{font-style:normal}
+.g{display:grid;grid-template-columns:118px 52px 1fr 66px;align-items:center;gap:0;height:30px;border-bottom:1px solid var(--grid)}
+.gn{font-size:12.5px;color:var(--text)}
+.gv{font-size:12.5px;font-weight:700;color:var(--soft)}
+.gt{position:relative;height:8px;border-radius:4px;margin:0 10px;
+background:linear-gradient(90deg,color-mix(in srgb,var(--up) 70%,transparent),color-mix(in srgb,var(--muted) 45%,transparent) 50%,color-mix(in srgb,var(--down) 75%,transparent))}
+.gt i{position:absolute;top:-4px;width:4px;height:16px;margin-left:-2px;border-radius:2px;background:var(--text);box-shadow:0 0 0 2px var(--panel2)}
+.gs{font-size:11.5px;font-weight:700;text-align:right}
+.gs.fear{color:var(--down)}.gs.neu{color:var(--muted)}.gs.grd{color:var(--up)}
+.gnote{font-size:12px;line-height:1.42;color:var(--soft);margin-top:8px}.gnote b{color:var(--text)}
+.flow2{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:12.5px;line-height:1.42;color:var(--soft)}
+.flow2 h4{font-size:12px;margin-bottom:2px}
+.lean{display:flex;gap:10px;align-items:baseline;font-size:13px;line-height:1.45;color:var(--soft);margin-bottom:9px}
+.lean:last-child{margin-bottom:0}.lean b{color:var(--text);font-family:var(--numFont)}
+.tag{flex:0 0 74px;text-align:center;font-size:10.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;border-radius:999px;padding:2px 0}
+.terminal .tag{border-radius:2px}
+.t-up{background:color-mix(in srgb,var(--up) 18%,transparent);color:var(--up)}
+.t-safe{background:var(--accentSoft);color:var(--accent)}
+.t-dn{background:color-mix(in srgb,var(--down) 18%,transparent);color:var(--down)}
+.bb{font-size:13px;line-height:1.45;color:var(--soft);margin-bottom:9px}.bb:last-child{margin-bottom:0}
+.w{display:flex;gap:10px;font-size:13.2px;line-height:1.45;color:var(--soft);margin-bottom:11px}.w:last-child{margin-bottom:0}
+.w b{color:var(--text)}
+.wk{flex:0 0 82px;color:var(--accent);font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.4px;padding-top:1px}
+#p1 .take p{font-size:13.2px;line-height:1.46}
+.consensus{border-top:1px solid var(--line);padding-top:8px;margin-top:4px}.consensus b{color:var(--text)}
+
+/* ---------- PAGE 1: GOING INTO TODAY (pre-market layout; later runs keep this). After the 9:30 open the same panel is retitled "Today so far" with intraday levels. ---------- */
+#p1 .grid1{grid-template-columns:556px 432px 1fr}
+#p1 .g{height:27px}
+#p1 .why1{font-size:12.8px;line-height:1.42;margin-bottom:7px}
+#p1 .bb{font-size:12.4px;line-height:1.4;margin-bottom:6px}
+#p1 .flow2{font-size:12.2px;line-height:1.38}
+#p1 .take p{font-size:12.8px;line-height:1.42}
+#p1 .take{padding:9px 14px}
+#p1 .lean{font-size:12.4px;line-height:1.38;margin-bottom:6px}
+.regime small{display:block;max-width:300px;line-height:1.3;margin-top:2px}
+.git{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.fut{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:4px}
+.fu{background:var(--panel2);border:1px solid var(--line);border-radius:calc(var(--radius) - 2px);padding:4px 9px}
+.fu span{display:block;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.fu b{font-size:18px;font-weight:800;font-family:var(--numFont);line-height:1.15}
+.fu small{color:var(--muted);font-size:10px;margin-left:5px}
+.gh{font-size:10.5px;color:var(--accent);text-transform:uppercase;letter-spacing:.7px;font-weight:700;margin:7px 0 2px;font-family:var(--headFont)}
+.gl1{font-size:12px;line-height:1.42;color:var(--soft)}
+.gl1 b{color:var(--text)}
+.mvr{display:grid;grid-template-columns:42px 50px 1fr;font-size:11.8px;line-height:1.52;color:var(--soft)}
+.mvr b{color:var(--text);font-family:var(--numFont)}
+.mvr em{font-style:normal;font-weight:700;font-family:var(--numFont);text-align:right;padding-right:9px}
+.mvr span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal{display:grid;grid-template-columns:58px 1fr;font-size:11.8px;line-height:1.52;color:var(--soft)}
+.cal>span:nth-child(odd){color:var(--accent);font-family:var(--numFont);font-weight:700}
+.cal b{color:var(--text)}
+/* sentiment-call colours: add class "on" (Risk-on) or "caut" (Cautious) to .regime; plain .regime = Risk-off. Since 2026-11-23. */
+.regime.caut{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 13%,transparent)}.regime.caut b{color:var(--warn)}
+.regime.on{border-color:var(--up);background:color-mix(in srgb,var(--up) 13%,transparent)}.regime.on b{color:var(--up)}
+.gs.wrn{color:var(--warn)}
+/* losing/winning streak line under the S&P chart (playbook step 11) */
+.streak{display:flex;gap:10px;align-items:center;border-top:1px solid var(--grid);padding-top:6px;margin-top:2px;font-size:11.8px;line-height:1.38;color:var(--soft)}
+.streak>b{flex:0 0 auto;font-family:var(--numFont);font-size:20px;font-weight:800;color:var(--down);line-height:1}
+.streak>b small{display:block;font-size:9.5px;color:var(--muted);font-weight:400;text-transform:uppercase;letter-spacing:.5px}
+.streak em{font-style:normal;font-weight:700;color:var(--text)}
+
+/* ---------- PAGE 1 v2 (since 2026-12-14): game plan first. Column A = game plan + last 5 sessions; B = what matters, sentiment, bull vs bear, bottom line; C = going into today + where money and analysts lean ---------- */
+#p1 .grid1.v2{grid-template-columns:486px 470px 1fr}
+#p1 .gp h2{font-size:14px}
+#p1 .ift{display:grid;grid-template-columns:104px 1fr;gap:13px 12px;align-items:start;font-size:14px;line-height:1.42;color:var(--soft);margin:8px 0 10px}
+#p1 .ift b{color:var(--text);font-family:var(--numFont)}
+#p1 .ift .tag{flex:none;font-size:11px;padding:3px 0;font-family:var(--numFont);letter-spacing:0;text-transform:none}
+#p1 .gp .gh{margin:16px 0 5px;font-size:11px}
+#p1 .lad{display:grid;grid-template-columns:62px 1fr 54px;font-size:13.6px;line-height:2;color:var(--soft)}
+#p1 .lad b{color:var(--text);font-family:var(--numFont)}
+#p1 .lad em{font-style:normal;text-align:right;font-family:var(--numFont);color:var(--muted)}
+#p1 .lad .now{color:var(--accent);font-weight:700;background:var(--accentSoft)}
+#p1 .lad b.now{border-radius:4px 0 0 4px;padding-left:4px;margin-left:-4px}
+#p1 .cal.tr{grid-template-columns:98px 1fr;font-size:13.4px;line-height:1.85}
+#p1 .days .day{font-size:11.6px;line-height:1.36}
+#p1 .days .day b{font-size:11.8px;white-space:nowrap}
+#p1 .days .day em{display:block}
+#p1 .days .day.up{border-left-color:var(--up)}#p1 .days .day.up em{color:var(--up)}
+#p1 .streak{margin-top:8px}
+#p1 .v2 .why1{font-size:12.9px;line-height:1.42;margin-bottom:8px}
+#p1 .v2 .why1 i{font-style:normal;color:var(--accent)}
+#p1 .v2 .gn{font-size:12.2px}
+#p1 .v2 .g{grid-template-columns:132px 52px 1fr 76px}
+#p1 .v2 .lean{font-size:12.6px;line-height:1.4;margin-bottom:8px}
+#p1 .v2 .lean .tag{flex:0 0 78px}
+#p1 .v2 .mvr{font-size:12.4px;line-height:1.6}
+#p1 .v2 .gl1{font-size:12.2px;line-height:1.5}
+#p1 .v2 .take p{font-size:13.2px;line-height:1.45}
+</style><style id="polish-1215">.slide{flex-shrink:0}.nav button{white-space:nowrap}@media (max-width:900px){.nav{gap:3px;left:6px;top:6px}.nav button{padding:3px 7px;font-size:11px}.switch{display:none}}</style>
+</head>
+<body class="midnight">
+<div class="switch"><button data-t="midnight">Midnight</button><button data-t="terminal">Terminal</button><button data-t="graphite">Graphite</button></div>
+<div class="nav"><button data-p="p1">1 &middot; Outlook</button><button data-p="p2">2 &middot; Voices</button><button data-p="p3">3 &middot; Analyst calls</button><button data-p="p4">4 &middot; Watchlist</button></div>
+<div class="slide on" id="p1">
+  <div class="hdr">
+    <div>
+      <div class="eyebrow">Daily Market Outlook &middot; Thursday, Dec 17, 2026 &middot; pre-market, 7:49 AM ET &middot; ECB, claims, Philly Fed by 8:30</div>
+      <h1>Cautious: <span>chips gap the S&amp;P back over &minus;10%</span></h1>
+    </div>
+    <div class="regime caut"><b>CAUTIOUS</b><small>Wednesday&rsquo;s reversal and a +1.3% futures gap help, but two gap-ups failed this week and the bounce is chip-led</small></div>
+  </div>
+
+  <div class="strip">
+    <div class="kp"><span>S&amp;P 500</span><b class="num">6,974</b><small>Wed <em class="upc">+1.17%</em> &middot; futures +1.29%</small></div>
+    <div class="kp"><span>Week so far</span><b class="num dn">&minus;1.30%</b><small>Mon &minus;1.15%, Tue &minus;1.31%, Wed +1.17%</small></div>
+    <div class="kp"><span>From record</span><b class="num dn">&minus;10.8%</b><small>rec 7,819 (Oct 6) &middot; &minus;10% line 7,037</small></div>
+    <div class="kp"><span>VIX</span><b class="num">21.9</b><small>7:44 AM &middot; Wed close 23.8</small></div>
+    <div class="kp"><span>10-yr yield</span><b class="num">4.89%</b><small>Wed +5 bp &middot; oil $80 pushes up</small></div>
+    <div class="kp"><span>Put/call</span><b class="num dn">1.04</b><small>Wed (Cboe, latest) &middot; Tue 1.04</small></div>
+    <div class="kp"><span>Analyst moves</span><b class="num"><em class="upc">&#9650;56</em> <em class="dn">&#9660;67</em></b><small>raises vs cuts &middot; 69% Buy</small></div>
+  </div>
+
+  <div class="grid1 v2">
+    <!-- column A: the game plan -->
+    <div class="col">
+      <div class="panel git grow gp">
+        <h2>Game plan &middot; S&amp;P 500 <small>% = distance from the implied open, ~7,064</small></h2>
+        <div class="ift">
+          <span class="tag t-up">Above 7,126</span><span>Mon high, where the slide began; holding over it ends the fades. Next <b>7,194</b> (20-day), <b>7,258</b>.</span>
+          <span class="tag t-safe">7,037&ndash;7,126</span><span>Where the open lands. Chop; Fri close <b>7,066</b> is the pivot.</span>
+          <span class="tag t-dn">Below 7,037</span><span>Gap fails, back into correction; next <b>6,994</b> (Wed high), <b>6,886</b>.</span>
+        </div>
+        <div class="gh">Level ladder</div>
+        <div class="lad">
+          <b>7,194</b><span>20-day average</span><em>+1.8%</em>
+          <b>7,126</b><span>Mon Dec 14 high</span><em>+0.9%</em>
+          <b>7,066</b><span>Fri Dec 11 close</span><em>+0.0%</em>
+          <b class="now">~7,064</b><span class="now">&#9654; implied open (futures, 7:49 AM)</span><em class="now">now</em>
+          <b>7,037</b><span>&minus;10% from the record (correction line)</span><em>&minus;0.4%</em>
+          <b>6,994</b><span>Wed high</span><em>&minus;1.0%</em>
+          <b>6,974</b><span>Wed close</span><em>&minus;1.3%</em>
+          <b>6,886</b><span>Wed low (week&rsquo;s low, April levels)</span><em>&minus;2.5%</em>
+          <b>6,646</b><span>&minus;15% from the record</span><em>&minus;5.9%</em>
+        </div>
+        <div class="gh">Timed risks (ET)</div>
+        <div class="cal tr">
+          <span>7:00 AM &#10003;</span><span><b>BoE holds 4%</b>, split vote (hike expected)</span>
+          <span>8:15&ndash;8:30</span><span><b>ECB</b>; claims, Philly Fed, housing starts</span>
+          <span>Day</span><span><b>Lutnick</b> hearing (Nvidia); home sales 10:00</span>
+          <span>After 4 PM</span><span><b>MU</b>, NKE, BB earnings</span>
+          <span>Fri</span><span>BoJ; quad witching and Dec futures expiry</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- column B: why, and how nervous -->
+    <div class="col">
+      <div class="panel">
+        <h2>What matters today <small>and what it means</small></h2>
+        <div class="why1"><b>1 &middot; Chips run on.</b> Wed undercut Tue&rsquo;s low, then MU and NVDA led a close near the high. <i>&rarr; First fade broken.</i></div>
+        <div class="why1"><b>2 &middot; Washington.</b> Lutnick faces senators on Nvidia chips to China. <i>&rarr; NVDA headline risk.</i></div>
+        <div class="why1"><b>3 &middot; Rates.</b> BoE surprise hold, ECB next; oil $80 lifts yields. <i>&rarr; Yields cap the bounce.</i></div>
+        <div class="why1"><b>4 &middot; Micron, witching.</b> MU (+8% Wed) reports tonight; witching Fri. <i>&rarr; Swings stay big.</i></div>
+      </div>
+      <div class="panel">
+        <h2>Sentiment <small>greed &larr; &rarr; fear</small></h2>
+        <div class="g"><span class="gn">VIX (7:44 AM)</span><span class="gv num">21.9</span><span class="gt"><i style="left:58%"></i></span><span class="gs wrn">Elevated</span></div>
+        <div class="g"><span class="gn">Breadth (RSP&minus;SPY)</span><span class="gv num">&minus;0.4 pt</span><span class="gt"><i style="left:60%"></i></span><span class="gs wrn">Narrow</span></div>
+        <div class="g"><span class="gn">Index put/call (Wed)</span><span class="gv num">1.17</span><span class="gt"><i style="left:70%"></i></span><span class="gs fear">Heavy hedges</span></div>
+        <div class="g"><span class="gn">vs 200-day</span><span class="gv num">&minus;5.4%</span><span class="gt"><i style="left:85%"></i></span><span class="gs fear">Well under</span></div>
+        <div class="gnote"><b>Easing, still defensive:</b> VIX down 2 points, but the rally was narrow and the trend is down.</div>
+      </div>
+      <div class="panel grow">
+        <h2>Bull vs bear <small>Thursday before the open</small></h2>
+        <div class="bb"><b class="upc">Bull:</b> Wed reversed off a new low to close near the high; Asia, Europe up; ACN, KMX beat.</div>
+        <div class="bb"><b class="dn">Bear:</b> third gap-up after two failed; narrow; yields rising; 5.4% under the 200-day.</div>
+      </div>
+      <div class="take">
+        <h2>Bottom line</h2>
+        <p>Holding over <u>7,037</u> keeps the rebound alive; back under <u>6,974</u> (Wed close) erases it.</p>
+      </div>
+    </div>
+
+    <!-- column C: the tape -->
+    <div class="col">
+      <div class="panel">
+        <h2>Going into today <small>Thu Dec 17 &middot; Mar futures vs Wed settle &middot; 7:49 AM ET</small></h2>
+        <div class="fut">
+          <div class="fu"><span>S&amp;P 500 fut.</span><b class="upc">+1.29%</b><small>7,124 (7,033)</small></div>
+          <div class="fu"><span>Nasdaq-100 fut.</span><b class="upc">+1.91%</b><small>27,027 (26,520)</small></div>
+          <div class="fu"><span>Dow fut.</span><b class="upc">+0.69%</b><small>48,653 (48,319)</small></div>
+        </div>
+        <div class="gl1">Russell fut. +0.78% &middot; WTI $80.0 (+2.1%) &middot; gold $3,703 (+1.8%) &middot; DXY 106.2 &middot; BTC $45.5K</div>
+        <div class="gl1"><b>Abroad:</b> Taiwan <span class="upc">+3.8%</span>, Nikkei +3.0%, Kospi +2.3%, HK &minus;0.4% &middot; Europe <span class="upc">+0.6 to +1.4%</span></div>
+        <div class="gh">Pre-market movers <small style="text-transform:none;letter-spacing:0;color:var(--muted);font-weight:400">vs Wed close, ~8:00 AM</small></div>
+        <div class="mvr">
+          <b>ARM</b><em class="upc">+8.6%</em><span>chip rally extends after Wed&rsquo;s +9% on a US-China chip thaw</span>
+          <b>KMX</b><em class="upc">+8.2%</em><span>Q3 beat: revenue +15% to $6.7B, adj. EPS $0.76</span>
+          <b>ACN</b><em class="upc">+6.4%</em><span>Q1 EPS $4.06 beat; FY27 guide trimmed on currency</span>
+          <b>NVDA</b><em class="upc">+4.9%</em><span>chip rally ahead of Lutnick&rsquo;s Senate hearing</span>
+          <b>MRK</b><em class="upc">+3.6%</em><span>bladder-cancer vaccine data with Moderna</span>
+          <b>LEN</b><em class="dn">&minus;7.2%</em><span>Q4 miss; profit &minus;97%, fewer 2027 deliveries</span>
+          <b>MLKN</b><em class="dn">&minus;18.4%</em><span>Q2 miss; full-year guidance cut</span>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Where money and analysts lean <small>Wed session &rarr; pre-market &middot; page 3 for all 25</small></h2>
+        <div class="lean"><span class="tag t-up">Money in</span><span>Chips and storage (<b>ARM</b>, <b>NVDA</b>, <b>MU</b>, <b>STX</b>); crypto (<b>MSTR</b>, <b>COIN</b> +5%)</span></div>
+        <div class="lean"><span class="tag t-dn">Money out</span><span>Homebuilders (<b>LEN</b>); staples <b>PG</b>, <b>KO</b>, <b>WMT</b>; long bonds (<b>TLT</b> &minus;0.9%)</span></div>
+        <div class="lean"><span class="tag t-up">Raises</span><span><b>NET</b> (14 raises, 0 cuts) &middot; <b>APP</b> &middot; <b>UNH</b> (2 upgrades)</span></div>
+        <div class="lean"><span class="tag t-dn">Cuts</span><span>AI chips: <b>ORCL</b> (14), <b>MU</b> (6), <b>NVDA</b> (4) &middot; pharma <b>PFE</b>, <b>BMY</b> &middot; refiners</span></div>
+        <div class="lean"><span class="tag t-safe">Careful</span><span>Stale upside: <b>ORCL</b> +80%, <b>MU</b> +71% &middot; <b>RYTM</b> capped by its buyout</span></div>
+      </div>
+      <div class="panel grow">
+        <h2>Last 5 sessions <small>1 day up &middot; since 1950, 57% of up days ran to a 2nd</small></h2>
+        <div class="days">
+          <div class="day"><b>Thu 10 &middot; 7,047</b><em>&minus;2.91%</em> CPI, AI funding scare</div>
+          <div class="day up"><b>Fri 11 &middot; 7,066</b><em>+0.28%</em> Chips bounce; narrow</div>
+          <div class="day"><b>Mon 14 &middot; 6,985</b><em>&minus;1.15%</em> NVDA &minus;3%, banks</div>
+          <div class="day"><b>Tue 15 &middot; 6,893</b><em>&minus;1.31%</em> Energy, NVDA; ORCL +10%</div>
+          <div class="day up"><b>Wed 16 &middot; 6,974</b><em>+1.17%</em> MU, chips; closed near high</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div>Pre-market Thu 7:49 AM ET (Mar futures vs Wed settle; movers vs Wed close, Yahoo ~8:00 AM). Closes Wed Dec 16; put/call = Wed (latest Cboe). Sources: Yahoo, Cboe, Reuters, CNBC, Barron&rsquo;s, Investing.com. Written by Claude (made by Anthropic). Not advice.</div>
+    <div>&rarr; 2: voices &middot; 3: analyst calls &middot; 4: watchlist</div>
+  </div>
+</div>
+
+
+<div class="slide" id="p3">
+  <div class="hdr">
+    <div>
+      <div class="eyebrow">Daily Market Outlook &middot; Page 3 &middot; Analyst calls &middot; Thu Dec 17, 2026 &middot; calls Dec 14&ndash;17 &middot; prices Wed Dec 16 close</div><h1>Who analysts are <span>raising &amp; cutting</span> &middot; Top 25</h1>
+      <div class="sub">Most-covered stocks by number of analyst calls &middot; Mon Dec 14 &ndash; Thu Dec 17, 2026 (to 8 AM) &middot; prices at Wed Dec 16 close &middot; counts are minimums</div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><b>261</b><small>analyst calls</small></div>
+      <div class="kpi"><b>69%</b><small>of ratings are Buy</small></div>
+      <div class="kpi"><b class="upc">&#9650; 56</b><small>raises &amp; upgrades</small></div>
+      <div class="kpi"><b class="dn">&#9660; 67</b><small>cuts &amp; downgrades</small></div>
+    </div>
+  </div>
+
+  <div class="body2">
+    <div class="panel tbl">
+      <div class="r h"><span>#</span><span>Stock</span><span>Calls</span><span>Buy&middot;Hold&middot;Sell</span><span class="rt">Avg tgt</span><span class="rt">Upside</span><span>&#9650; / &#9660;</span><span>Score</span><span>Why analysts moved</span></div>
+      <div class="r"><span class="rk">1</span><span class="tk"><b>ORCL</b><i>Oracle</i></span><span class="cw"><span class="bar dn" style="width:76px"></span><em>28</em></span><span class="mix"><span class="mb"><s class="b" style="flex:24"></s><s class="h2" style="flex:2"></s></span><small>24 &middot; 2 &middot; 0</small></span><span class="rt">$203</span><span class="rt warn">+80%&#9888;</span><span class="mv"><span class="u">&#9650;1</span> <span class="dd">&#9660;14</span></span><span><span class="pill look">69</span></span><span class="why">FQ2 capex jump, backlog worry: 14 cuts (BMO $135, Goldman $184); Bernstein $331, Citi $270</span></div>
+      <div class="r"><span class="rk">2</span><span class="tk"><b>ANT</b><i>Anthropic</i></span><span class="cw"><span class="bar st" style="width:76px"></span><em>28</em></span><span class="mix"><span class="mb"><s class="b" style="flex:27"></s><s class="h2" style="flex:1"></s></span><small>27 &middot; 1 &middot; 0</small></span><span class="rt">$157</span><span class="rt pos">+20%</span><span class="mv"><span class="u">&#9650;0</span> <span class="dd">&#9660;0</span></span><span><span class="pill prime">75</span></span><span class="why">Coverage wave: 27 of 28 Buy; Citi $185 high, Piper $170, Erste adds Buy; first lockup day</span></div>
+      <div class="r"><span class="rk">3</span><span class="tk"><b>NET</b><i>Cloudflare</i></span><span class="cw"><span class="bar up" style="width:54px"></span><em>20</em></span><span class="mix"><span class="mb"><s class="b" style="flex:14"></s><s class="h2" style="flex:2"></s><s class="s" style="flex:1"></s></span><small>14 &middot; 2 &middot; 1</small></span><span class="rt">$385</span><span class="rt pos">+10%</span><span class="mv"><span class="u">&#9650;14</span> <span class="dd">&#9660;0</span></span><span><span class="pill prime">79</span></span><span class="why">$8.6B AI compute deal: 14 raises, 0 cuts; Citi $450, JPM $435, Stifel $410, RBC $400</span></div>
+      <div class="r"><span class="rk">4</span><span class="tk"><b>MDT</b><i>Medtronic</i></span><span class="cw"><span class="bar up" style="width:32px"></span><em>12</em></span><span class="mix"><span class="mb"><s class="b" style="flex:10"></s><s class="h2" style="flex:2"></s></span><small>10 &middot; 2 &middot; 0</small></span><span class="rt">$111</span><span class="rt pos">+18%</span><span class="mv"><span class="u">&#9650;3</span> <span class="dd">&#9660;2</span></span><span><span class="pill prime">72</span></span><span class="why">China rethink: Raymond James up to Buy, MS starts $110; Mizuho $120; BTIG, Truist trim</span></div>
+      <div class="r"><span class="rk">5</span><span class="tk"><b>BMY</b><i>Bristol Myers</i></span><span class="cw"><span class="bar dn" style="width:30px"></span><em>11</em></span><span class="mix"><span class="mb"><s class="b" style="flex:4"></s><s class="h2" style="flex:6"></s><s class="s" style="flex:1"></s></span><small>4 &middot; 6 &middot; 1</small></span><span class="rt">$60.9</span><span class="rt pos">+14%</span><span class="mv"><span class="u">&#9650;2</span> <span class="dd">&#9660;6</span></span><span><span class="pill neutral">43</span></span><span class="why">Milvexian stroke trial failed: 6 cuts (RBC $52, Leerink $55); Jefferies $80; MS Sell $40</span></div>
+      <div class="r"><span class="rk">6</span><span class="tk"><b>AJG</b><i>Gallagher</i></span><span class="cw"><span class="bar up" style="width:30px"></span><em>11</em></span><span class="mix"><span class="mb"><s class="b" style="flex:4"></s><s class="h2" style="flex:5"></s></span><small>4 &middot; 5 &middot; 0</small></span><span class="rt">$307</span><span class="rt pos">+11%</span><span class="mv"><span class="u">&#9650;5</span> <span class="dd">&#9660;2</span></span><span><span class="pill look">57</span></span><span class="why">2027 margin view: Piper $317, Mizuho $314, Citi $305 raise; DB to Hold on P&amp;C pricing</span></div>
+      <div class="r"><span class="rk">7</span><span class="tk"><b>COST</b><i>Costco</i></span><span class="cw"><span class="bar up" style="width:30px"></span><em>11</em></span><span class="mix"><span class="mb"><s class="b" style="flex:6"></s><s class="h2" style="flex:4"></s><s class="s" style="flex:1"></s></span><small>6 &middot; 4 &middot; 1</small></span><span class="rt">$1,104</span><span class="rt mild">+9%</span><span class="mv"><span class="u">&#9650;4</span> <span class="dd">&#9660;2</span></span><span><span class="pill look">59</span></span><span class="why">Q1 beat: TD Cowen $1,225, MS, Evercore $1,200 raise; Jefferies to Hold; Roth Sell $781</span></div>
+      <div class="r"><span class="rk">8</span><span class="tk"><b>UNH</b><i>UnitedHealth</i></span><span class="cw"><span class="bar up" style="width:30px"></span><em>11</em></span><span class="mix"><span class="mb"><s class="b" style="flex:10"></s><s class="h2" style="flex:1"></s></span><small>10 &middot; 1 &middot; 0</small></span><span class="rt">$476</span><span class="rt pos">+40%</span><span class="mv"><span class="u">&#9650;3</span> <span class="dd">&#9660;1</span></span><span><span class="pill prime">87</span></span><span class="why">Pharmacy overhaul: TD Cowen up to Buy $455, RJ Strong Buy, UBS $500; DB trims to $415</span></div>
+      <div class="r"><span class="rk">9</span><span class="tk"><b>MKSI</b><i>MKS</i></span><span class="cw"><span class="bar dn" style="width:30px"></span><em>11</em></span><span class="mix"><span class="mb"><s class="b" style="flex:10"></s><s class="h2" style="flex:1"></s></span><small>10 &middot; 1 &middot; 0</small></span><span class="rt">$301</span><span class="rt pos">+47%</span><span class="mv"><span class="u">&#9650;0</span> <span class="dd">&#9660;2</span></span><span><span class="pill look">69</span></span><span class="why">After investor day: BofA $240, Needham $255 cut; BMO $453, Mizuho $290; 10 of 11 Buy</span></div>
+      <div class="r"><span class="rk">10</span><span class="tk"><b>SRPT</b><i>Sarepta</i></span><span class="cw"><span class="bar dn" style="width:27px"></span><em>10</em></span><span class="mix"><span class="mb"><s class="b" style="flex:2"></s><s class="h2" style="flex:5"></s><s class="s" style="flex:3"></s></span><small>2 &middot; 5 &middot; 3</small></span><span class="rt">$19.3</span><span class="rt pos">+44%</span><span class="mv"><span class="u">&#9650;1</span> <span class="dd">&#9660;3</span></span><span><span class="pill neutral">47</span></span><span class="why">Mixed siRNA data, FDA risk: Leerink $13, BofA $16 cut; Citi up to Hold; HCW Sell $5</span></div>
+      <div class="r"><span class="rk">11</span><span class="tk"><b>PFE</b><i>Pfizer</i></span><span class="cw"><span class="bar dn" style="width:27px"></span><em>10</em></span><span class="mix"><span class="mb"><s class="b" style="flex:1"></s><s class="h2" style="flex:9"></s></span><small>1 &middot; 9 &middot; 0</small></span><span class="rt">$28.3</span><span class="rt pos">+11%</span><span class="mv"><span class="u">&#9650;0</span> <span class="dd">&#9660;4</span></span><span><span class="pill caution">25</span></span><span class="why">2027 guide below views (patent cliff): MS, Goldman $24, RBC $25 cut; Jefferies lone Buy $37</span></div>
+      <div class="r"><span class="rk">12</span><span class="tk"><b>MU</b><i>Micron</i></span><span class="cw"><span class="bar dn" style="width:24px"></span><em>9</em></span><span class="mix"><span class="mb"><s class="b" style="flex:7"></s><s class="h2" style="flex:1"></s></span><small>7 &middot; 1 &middot; 0</small></span><span class="rt">$1,371</span><span class="rt warn">+71%&#9888;</span><span class="mv"><span class="u">&#9650;1</span> <span class="dd">&#9660;6</span></span><span><span class="pill look">69</span></span><span class="why">Reports today: 6 cuts, Wells to Hold $860, BofA $950; Lynx up to $1,575, Rosenblatt $1,900</span></div>
+      <div class="r"><span class="rk">13</span><span class="tk"><b>RYTM</b><i>Rhythm Pharma</i></span><span class="cw"><span class="bar dn" style="width:22px"></span><em>8</em></span><span class="mix"><span class="mb"><s class="h2" style="flex:8"></s></span><small>0 &middot; 8 &middot; 0</small></span><span class="rt">$133</span><span class="rt mild">+4%</span><span class="mv"><span class="u">&#9650;0</span> <span class="dd">&#9660;8</span></span><span><span class="pill caution">19</span></span><span class="why">AstraZeneca buying it ($10.1B + CVR): 8 downgrades to Hold; Wells, Citi $128, HCW $140</span></div>
+      <div class="r"><span class="rk">14</span><span class="tk"><b>APP</b><i>AppLovin</i></span><span class="cw"><span class="bar up" style="width:22px"></span><em>8</em></span><span class="mix"><span class="mb"><s class="b" style="flex:8"></s></span><small>8 &middot; 0 &middot; 0</small></span><span class="rt">$536</span><span class="rt pos">+20%</span><span class="mv"><span class="u">&#9650;4</span> <span class="dd">&#9660;0</span></span><span><span class="pill prime">89</span></span><span class="why">Criteo bid, strong quarter: Mizuho starts $550; Jefferies $600, Needham, BTIG $550 raise</span></div>
+      <div class="r"><span class="rk">15</span><span class="tk"><b>BIIB</b><i>Biogen</i></span><span class="cw"><span class="bar up" style="width:19px"></span><em>7</em></span><span class="mix"><span class="mb"><s class="b" style="flex:4"></s><s class="h2" style="flex:3"></s></span><small>4 &middot; 3 &middot; 0</small></span><span class="rt">$344</span><span class="rt pos">+15%</span><span class="mv"><span class="u">&#9650;5</span> <span class="dd">&#9660;1</span></span><span><span class="pill look">65</span></span><span class="why">Leqembi German coverage deal: Goldman $374, UBS $375, BofA $310 raise; Stifel to Hold</span></div>
+      <div class="r"><span class="rk">16</span><span class="tk"><b>XENE</b><i>Xenon Pharma</i></span><span class="cw"><span class="bar up" style="width:19px"></span><em>7</em></span><span class="mix"><span class="mb"><s class="b" style="flex:7"></s></span><small>7 &middot; 0 &middot; 0</small></span><span class="rt">$78.8</span><span class="rt pos">+49%</span><span class="mv"><span class="u">&#9650;5</span> <span class="dd">&#9660;0</span></span><span><span class="pill prime">98</span></span><span class="why">Phase 3 depression data beat: Deutsche up to Buy $72; Wells $93, Guggenheim $90 raise</span></div>
+      <div class="r"><span class="rk">17</span><span class="tk"><b>DINO</b><i>HF Sinclair</i></span><span class="cw"><span class="bar dn" style="width:19px"></span><em>7</em></span><span class="mix"><span class="mb"><s class="b" style="flex:5"></s><s class="h2" style="flex:1"></s></span><small>5 &middot; 1 &middot; 0</small></span><span class="rt">$112</span><span class="rt pos">+37%</span><span class="mv"><span class="u">&#9650;2</span> <span class="dd">&#9660;3</span></span><span><span class="pill look">69</span></span><span class="why">Refiners: JPM up to Buy, RBC $130, Scotia $114 start; Evercore $95, Goldman, MS trim</span></div>
+      <div class="r"><span class="rk">18</span><span class="tk"><b>VLO</b><i>Valero</i></span><span class="cw"><span class="bar dn" style="width:19px"></span><em>7</em></span><span class="mix"><span class="mb"><s class="b" style="flex:5"></s><s class="h2" style="flex:1"></s></span><small>5 &middot; 1 &middot; 0</small></span><span class="rt">$403</span><span class="rt pos">+21%</span><span class="mv"><span class="u">&#9650;1</span> <span class="dd">&#9660;3</span></span><span><span class="pill look">63</span></span><span class="why">Oil slump: MS $355, JPM $400 cut; RBC, Scotia start Buy; Evercore up to Buy $385</span></div>
+      <div class="r"><span class="rk">19</span><span class="tk"><b>PSX</b><i>Phillips 66</i></span><span class="cw"><span class="bar dn" style="width:19px"></span><em>7</em></span><span class="mix"><span class="mb"><s class="b" style="flex:4"></s><s class="h2" style="flex:2"></s></span><small>4 &middot; 2 &middot; 0</small></span><span class="rt">$278</span><span class="rt pos">+18%</span><span class="mv"><span class="u">&#9650;1</span> <span class="dd">&#9660;3</span></span><span><span class="pill look">55</span></span><span class="why">Refiners: RBC starts Hold $265, Piper Hold $268; MS $270, BMO $300, TD Cowen $290 cut</span></div>
+      <div class="r"><span class="rk">20</span><span class="tk"><b>ABBV</b><i>AbbVie</i></span><span class="cw"><span class="bar up" style="width:19px"></span><em>7</em></span><span class="mix"><span class="mb"><s class="b" style="flex:6"></s><s class="h2" style="flex:1"></s></span><small>6 &middot; 1 &middot; 0</small></span><span class="rt">$333</span><span class="rt pos">+17%</span><span class="mv"><span class="u">&#9650;2</span> <span class="dd">&#9660;0</span></span><span><span class="pill prime">81</span></span><span class="why">Rinvoq HS Phase 3 win: BofA $328, Wells $345 raise; RBC $330, Piper $349; Citi Hold</span></div>
+      <div class="r"><span class="rk">21</span><span class="tk"><b>PEP</b><i>PepsiCo</i></span><span class="cw"><span class="bar st" style="width:19px"></span><em>7</em></span><span class="mix"><span class="mb"><s class="h2" style="flex:7"></s></span><small>0 &middot; 7 &middot; 0</small></span><span class="rt">$137</span><span class="rt mild">+1%</span><span class="mv"><span class="u">&#9650;1</span> <span class="dd">&#9660;1</span></span><span><span class="pill caution">29</span></span><span class="why">Weak US sales: Piper cuts to Hold $134; Citi $140, TD Cowen $133; all 7 Hold, ~1% upside</span></div>
+      <div class="r"><span class="rk">22</span><span class="tk"><b>TSLA</b><i>Tesla</i></span><span class="cw"><span class="bar dn" style="width:19px"></span><em>7</em></span><span class="mix"><span class="mb"><s class="b" style="flex:2"></s><s class="h2" style="flex:4"></s><s class="s" style="flex:1"></s></span><small>2 &middot; 4 &middot; 1</small></span><span class="rt">$322</span><span class="rt" style="color:var(--down);font-weight:700">&minus;11%</span><span class="mv"><span class="u">&#9650;0</span> <span class="dd">&#9660;1</span></span><span><span class="pill caution">23</span></span><span class="why">Stifel $491&rarr;$426 on spending; Goldman, HSBC Hold ~$360; GLJ Sell $25 drags the avg</span></div>
+      <div class="r"><span class="rk">23</span><span class="tk"><b>BA</b><i>Boeing</i></span><span class="cw"><span class="bar dn" style="width:16px"></span><em>6</em></span><span class="mix"><span class="mb"><s class="b" style="flex:5"></s><s class="h2" style="flex:1"></s></span><small>5 &middot; 1 &middot; 0</small></span><span class="rt">$224</span><span class="rt pos">+49%</span><span class="mv"><span class="u">&#9650;0</span> <span class="dd">&#9660;1</span></span><span><span class="pill look">65</span></span><span class="why">777X engine-fix setback, 835 job cuts: MS trims Hold to $185; Susquehanna $250, RBC $235</span></div>
+      <div class="r"><span class="rk">24</span><span class="tk"><b>MRK</b><i>Merck</i></span><span class="cw"><span class="bar up" style="width:16px"></span><em>6</em></span><span class="mix"><span class="mb"><s class="b" style="flex:3"></s><s class="h2" style="flex:2"></s></span><small>3 &middot; 2 &middot; 0</small></span><span class="rt">$163</span><span class="rt pos">+21%</span><span class="mv"><span class="u">&#9650;1</span> <span class="dd">&#9660;0</span></span><span><span class="pill prime">71</span></span><span class="why">No single event: Jefferies $178, Wells raises to $175, MS $174; Citi, RBC Hold $140-145</span></div>
+      <div class="r"><span class="rk">25</span><span class="tk"><b>NVDA</b><i>Nvidia</i></span><span class="cw"><span class="bar dn" style="width:14px"></span><em>5</em></span><span class="mix"><span class="mb"><s class="b" style="flex:4"></s><s class="h2" style="flex:1"></s></span><small>4 &middot; 1 &middot; 0</small></span><span class="rt">$200</span><span class="rt warn">+62%&#9888;</span><span class="mv"><span class="u">&#9650;0</span> <span class="dd">&#9660;4</span></span><span><span class="pill look">63</span></span><span class="why">Neocloud funding worry: BofA $180, Wells $200, Melius cut; Evercore Hold $151; MS $260</span></div>
+    </div>
+
+    <div class="ins">
+      <div class="take">
+        <h2>The takeaway</h2>
+        <p>Cuts still lead, but less: <u>261 calls, 56 raises vs 67 cuts</u>. <u>Oracle is up to 14 cuts</u> and <u>MU drew a Wells downgrade before tonight's report</u>. Raises clustered at <u>NET (14), XENE, AJG, BIIB (5), APP (4)</u>; cuts at <u>RYTM (8, takeover), BMY, MU (6)</u>, NVDA and the refiners.</p>
+      </div>
+      <div class="panel box good">
+        <h3>&#9650; Best setups: raises, no cuts, real upside</h3>
+        <div class="it"><b class="t">NET</b><span><em>$8.6B AI deal, 14 raises, 0 cuts</em>; +10% to $385 (79).</span></div>
+        <div class="it"><b class="t">XENE</b><span><em>Phase 3 beat, all 7 Buy, 0 cuts</em>; +49% to $78.8 (98).</span></div>
+        <div class="it"><b class="t">APP</b><span><em>Criteo bid, all 8 Buy, 0 cuts</em>; +20% to $536 (89).</span></div>
+        <div class="it"><b class="t">UNH</b><span><em>2 upgrades, 10 of 11 Buy, 1 cut</em>; +40% to $476 (87).</span></div>
+        <div class="it"><b class="t">Close</b><span><em>ABBV 2/0, +17% (81); MRK 1/0, +21% (71)</em>.</span></div>
+        <div class="it"><b class="t">Upgrades</b><span><em>XENE</em> (DB), <em>UNH</em> (TD Cowen, RJ), <em>MDT, VLO, DINO</em> to Buy.</span></div>
+        <div class="it"><b class="t">Thu&nbsp;AM</b><span>Outside the 25: <em>DG</em> (Citi), <em>NDAQ</em> (KBW), <em>WFC</em> (JPM), <em>ARHS</em> up.</span></div>
+      </div>
+      <div class="panel box bad">
+        <h3>&#9660; Avoid for now: cuts outweigh raises</h3>
+        <div class="it"><b class="t">AI&nbsp;chips</b><span><em>ORCL 1/14, MU 1/6, NVDA 0/4, MKSI 0/2</em>.</span></div>
+        <div class="it"><b class="t">Pharma</b><span><em>PFE 0/4</em> (1 Buy of 10), <em>BMY 2/6, SRPT 1/3</em>.</span></div>
+        <div class="it"><b class="t">Refiners</b><span><em>VLO 1/3, PSX 1/3, DINO 2/3</em>; MPC 0/3 just missed.</span></div>
+        <div class="it"><b class="t">Autos</b><span>Just missed: <em>STLA 0/4</em> at a record low on plant idling.</span></div>
+        <div class="it"><b class="t">Thu&nbsp;AM</b><span>Downgrades: <em>MU, HGV</em> (Wells), <em>JBL</em> (Baird), <em>DVN, FANG</em> (Citi), <em>MTB</em>.</span></div>
+      </div>
+      <div class="panel box note">
+        <h3>&#9888; Read the numbers carefully</h3>
+        <div class="it"><b class="t">Stale</b><span>ORCL +80%, MU +71%, NVDA +62%: cuts lead.</span></div>
+        <div class="it"><b class="t">Deal</b><span>RYTM: AstraZeneca buyout caps the price; not a bad-news cut.</span></div>
+        <div class="it"><b class="t">Thin</b><span>COST +9%, PEP +1%: little upside left.</span></div>
+        <div class="it"><b class="t">Outlier</b><span>TSLA: one $25 Sell target; the rest average $396.</span></div>
+      </div>
+    </div></div>  <div class="foot">
+    <div class="legend"><span>Score:</span><span><i style="background:var(--up)"></i>Prime buy 70+</span><span><i style="background:var(--look)"></i>Worth a look (or capped by cuts)</span><span><i style="background:var(--warn)"></i>Neutral</span><span><i style="background:var(--down)"></i>Caution</span>
+      <span>Calls bar:</span><span><i style="background:var(--up)"></i>more raises</span><span><i style="background:var(--muted)"></i>balanced</span><span><i style="background:var(--down)"></i>more cuts</span><span>&#9888; upside likely overstated</span></div>
+    <div>Just missed: DIS, SPOT, STLA, MPC (5). ANT counts are new coverage. Sources: StockAnalysis, Finviz, Google News. Not advice.</div>
+  </div>
+</div>
+
+
+<style>
+/* ---------- PAGE 4: WATCHLIST & KEY LEVELS (all selectors scoped to #p4) ---------- */
+#p4 .body7{flex:1;display:grid;grid-template-columns:1060px 1fr;gap:14px;min-height:0}
+#p4 .wl{padding:8px 14px 6px;display:flex;flex-direction:column}
+#p4 .wr{display:grid;grid-template-columns:104px 128px 74px 62px 62px 64px 92px 112px 1fr;grid-template-rows:auto auto;column-gap:10px;row-gap:4px;align-items:center;
+  padding:11px 0 11px;border-bottom:1px solid var(--grid);font-size:13px}
+#p4 .wr:last-child{border-bottom:none}
+#p4 .wr.h{color:var(--muted);font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;border-bottom:1px solid var(--line);padding:4px 0 6px}
+#p4 .wr.grp{border-top:1px solid var(--line)}
+#p4 .wr:not(.h):hover{background:var(--accentSoft)}
+#p4 .wr .tk7{grid-row:1 / span 2;align-self:center}
+#p4 .tk7 b{display:block;font-family:var(--numFont);font-size:15px;font-weight:800;color:var(--text)}
+#p4 .tk7 i{display:block;font-style:normal;color:var(--muted);font-size:10.5px;line-height:1.25}
+#p4 .sp{grid-row:1 / span 2;display:flex;flex-direction:column;gap:1px}
+#p4 .sp svg{display:block}
+#p4 .sp small{font-size:9.5px;color:var(--muted);font-family:var(--numFont)}
+#p4 .sp .ln{fill:none;stroke-width:1.6}
+#p4 .sp .ln.u{stroke:var(--up)}#p4 .sp .ln.d{stroke:var(--down)}#p4 .sp .ln.f{stroke:var(--muted)}
+#p4 .sp .ed{stroke:var(--panel);stroke-width:1.5}
+#p4 .sp .ed.u{fill:var(--up)}#p4 .sp .ed.d{fill:var(--down)}#p4 .sp .ed.f{fill:var(--muted)}
+#p4 .sp .bl{stroke:var(--grid);stroke-width:1;stroke-dasharray:2 3}
+#p4 .r7{text-align:right;font-family:var(--numFont);font-variant-numeric:tabular-nums;font-weight:700}
+#p4 .r7.px{color:var(--text);font-size:14px}
+#p4 .u7{color:var(--up)}#p4 .d7{color:var(--down)}#p4 .f7{color:var(--muted)}#p4 .w7{color:var(--warn)}
+#p4 .tr{display:flex;gap:3px}
+#p4 .tr s{text-decoration:none;font-size:9.5px;font-weight:800;font-family:var(--numFont);border-radius:4px;padding:1px 4px;line-height:1.3}
+#p4 .tr s.a{color:var(--up);background:color-mix(in srgb,var(--up) 15%,transparent)}
+#p4 .tr s.b{color:var(--down);background:color-mix(in srgb,var(--down) 15%,transparent)}
+#p4 .tr s.n{color:var(--muted);border:1px dashed var(--line)}
+#p4 .rt7{display:flex;flex-direction:column;gap:1px}
+#p4 .rt7 em{font-style:normal;font-size:11px;font-weight:800;letter-spacing:.3px;text-transform:uppercase}
+#p4 .rt7 small{font-size:10px;color:var(--muted)}
+#p4 .rt7 .sb{color:var(--up)}#p4 .rt7 .bu{color:var(--up);opacity:.85}#p4 .rt7 .etf{color:var(--accent)}
+#p4 .tg{display:flex;flex-direction:column;gap:3px}
+#p4 .tg div{display:flex;justify-content:space-between;font-family:var(--numFont);font-size:12.5px}
+#p4 .tg div b{color:var(--text)}
+#p4 .ub{height:5px;border-radius:3px;background:var(--grid);position:relative;overflow:hidden}
+#p4 .ub i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--up)}
+#p4 .ub i.w{background:var(--warn)}
+#p4 .tg .ey{font-size:11px;color:var(--muted);font-family:"Segoe UI",sans-serif}
+#p4 .tg .ey b{font-family:var(--numFont);color:var(--text)}
+#p4 .why7{grid-column:3 / -1;font-size:12px;line-height:1.35;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#p4 .why7 b{color:var(--text)}
+#p4 .why7 .dt{display:inline-block;font-family:var(--numFont);font-size:10.5px;font-weight:700;color:var(--accent);margin-right:6px}
+#p4 .why7 .nx{color:var(--warn);font-weight:700}
+#p4 .legend7{display:flex;gap:14px;font-size:10.5px;color:var(--muted);margin-top:auto;padding-top:6px;border-top:1px solid var(--line)}
+#p4 .legend7 b{color:var(--soft);font-weight:600}
+/* right column */
+#p4 .lad svg{display:block}
+#p4 .lad .rail{stroke:var(--line);stroke-width:6;stroke-linecap:round}
+#p4 .lad .near{fill:color-mix(in srgb,var(--warn) 16%,transparent)}
+#p4 .lad .gap{stroke:var(--accent);stroke-width:6;stroke-linecap:round;opacity:.35}
+#p4 .lad .rung{stroke:var(--up);stroke-width:2.5}
+#p4 .lad .rung.hit{stroke:var(--down)}
+#p4 .lad .rung.res{stroke:var(--down);stroke-dasharray:4 3}
+#p4 .lad .rl{fill:var(--text);font-size:12px;font-weight:700}
+#p4 .lad .rs{fill:var(--muted);font-size:10.5px}
+#p4 .lad .cur{fill:var(--accent)}
+#p4 .lad .fut{fill:var(--panel);stroke:var(--accent);stroke-width:2}
+#p4 .lad .cl{fill:var(--accent);font-size:12px;font-weight:800}
+#p4 .lad .tk{fill:var(--muted);font-size:10px}
+#p4 .lad .ma{stroke:var(--muted);stroke-width:1.25;stroke-dasharray:2 3}
+#p4 .lt{display:grid;grid-template-columns:54px 1fr 58px 48px 62px 46px;gap:6px;align-items:center;font-size:12.5px;padding:5px 0;border-bottom:1px solid var(--grid)}
+#p4 .lt:last-child{border-bottom:none}
+#p4 .lt.h{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.4px;border-bottom:1px solid var(--line);padding:2px 0 4px}
+#p4 .lt b{font-family:var(--numFont);color:var(--text);font-size:13.5px}
+#p4 .lt span{color:var(--soft)}
+#p4 .lt .n7{text-align:right;font-family:var(--numFont);font-variant-numeric:tabular-nums}
+#p4 .chip{justify-self:end;font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;border-radius:999px;padding:1px 8px}
+#p4 .chip.far{color:var(--muted);border:1px solid var(--line)}
+#p4 .chip.nr{color:var(--warn);background:color-mix(in srgb,var(--warn) 16%,transparent)}
+#p4 .chip.hit{color:var(--down);background:color-mix(in srgb,var(--down) 18%,transparent)}
+.terminal #p4 .chip,.terminal #p4 .tr s{border-radius:2px}
+#p4 .lnote{font-size:11px;color:var(--muted);margin-top:5px}
+#p4 .tl svg{display:block}
+#p4 .tl .ax7{stroke:var(--line);stroke-width:2}
+#p4 .tl .td{fill:var(--accent);stroke:var(--panel);stroke-width:2}
+#p4 .tl .td.m{fill:var(--warn)}#p4 .tl .td.p{fill:var(--up)}
+#p4 .tl .tx{fill:var(--muted);font-size:10px}
+#p4 .tl .tn{fill:var(--text);font-size:10px;font-weight:800}
+#p4 .kd{display:grid;grid-template-columns:52px 1fr 40px;gap:2px 8px;font-size:12.3px;line-height:1.5;color:var(--soft);margin-top:4px}
+#p4 .kd>span:nth-child(3n+1){font-family:var(--numFont);font-weight:700;color:var(--accent)}
+#p4 .kd>span:nth-child(3n){text-align:right;font-family:var(--numFont);color:var(--muted);font-size:11px}
+#p4 .kd b{color:var(--text)}
+#p4 .kd i{font-style:normal;display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px;background:var(--accent)}
+#p4 .kd i.m{background:var(--warn)}#p4 .kd i.p{background:var(--up)}
+#p4 .take p{font-size:12.6px;line-height:1.45;font-weight:600;margin-bottom:5px}
+#p4 .take p:last-child{margin-bottom:0}
+#p4 .hdr .sub b{color:var(--soft);font-weight:600}
+</style>
+
+<div class="slide" id="p4">
+  <div class="hdr">
+    <div>
+      <div class="eyebrow">Daily Market Outlook &middot; Page 4 &middot; Watchlist &amp; key levels &middot; Thu Dec 17, 2026</div>
+      <h1>S&amp;P <span>+1.2%</span> Wed to 6,974 as tech rebounds; futures +1.3%</h1>
+      <div class="sub"><b>Dec 16 closes &middot; pre-market ~8:00 AM ET</b> &middot; tickers only &middot; targets: StockAnalysis (S&amp;P Global)</div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><b class="num">6,974</b><small>S&amp;P Wed &middot; +1.17%</small></div>
+      <div class="kpi"><b class="num">+1.3%</b><small>Futures &middot; ~7,064</small></div>
+      <div class="kpi"><b class="num">21.9</b><small>VIX pre &middot; &minus;7.7%</small></div>
+      <div class="kpi"><b class="num">0d</b><small>ECB 8:15 &middot; MU tonight</small></div>
+    </div>
+  </div>
+
+  <div class="body7">
+    <div class="panel wl">
+      <div class="wr h"><span>Ticker</span><span>1 month</span><span class="r7">Last</span><span class="r7">Wed</span><span class="r7">1 week</span><span class="r7">From hi</span><span>vs 20/50/200d</span><span>Consensus</span><span>Avg target &middot; upside</span></div>
+
+      <div class="wr"><span class="tk7"><b>VOO</b><i>S&amp;P 500 ETF</i></span>
+        <span class="sp"><svg width="124" height="38" viewBox="0 0 124 38"><line class="bl" x1="2" y1="3" x2="122" y2="3"/><polyline class="ln d" points="2,3 7.6,7.8 13.2,9.1 18.9,18.1 24.5,33.3 30.1,14.1 35.7,16.2 41.3,17.5 47,10.1 52.6,8 58.2,3.6 63.8,3.7 69.4,3.5 75,10.4 80.7,14.8 86.3,12.7 91.9,12.6 97.5,25.7 103.1,24.6 108.8,29.6 114.4,35 120,30.4"/><circle class="ed d" cx="120" cy="30.4" r="2.6"/></svg><small>1m &minus;5.9%</small></span>
+        <span class="r7 px">639.83</span><span class="r7 u7">+1.1%</span><span class="r7 d7">&minus;3.9%</span><span class="r7 w7">&minus;11.0%</span>
+        <span class="tr"><s class="b">20</s><s class="b">50</s><s class="b">200</s></span>
+        <span class="rt7"><em class="etf">ETF</em><small>exp 0.03%</small></span>
+        <span class="tg"><span class="ey">Yield <b>1.16%</b></span></span>
+        <span class="why7"><span class="dt">Wed</span><b>+1.1%</b> in a tech-led rally (Reuters); still under all 3 averages. Futures +1.3%. <span class="nx">MU tonight &middot; quad witching Fri</span></span>
+      </div>
+
+      <div class="wr"><span class="tk7"><b>VTI</b><i>Total market ETF</i></span>
+        <span class="sp"><svg width="124" height="38" viewBox="0 0 124 38"><line class="bl" x1="2" y1="3.7" x2="122" y2="3.7"/><polyline class="ln d" points="2,3.7 7.6,9 13.2,9.9 18.9,19 24.5,35 30.1,15.4 35.7,17.2 41.3,18 47,10 52.6,7.9 58.2,3.6 63.8,3.5 69.4,3 75,9.4 80.7,14.3 86.3,12.2 91.9,11.9 97.5,25.4 103.1,24.2 108.8,29.2 114.4,34.7 120,30.1"/><circle class="ed d" cx="120" cy="30.1" r="2.6"/></svg><small>1m &minus;5.6%</small></span>
+        <span class="r7 px">343.82</span><span class="r7 u7">+1.0%</span><span class="r7 d7">&minus;4.0%</span><span class="r7 w7">&minus;10.7%</span>
+        <span class="tr"><s class="b">20</s><s class="b">50</s><s class="b">200</s></span>
+        <span class="rt7"><em class="etf">ETF</em><small>exp 0.03%</small></span>
+        <span class="tg"><span class="ey">Yield <b>1.15%</b></span></span>
+        <span class="why7"><span class="dt">Wed</span><b>+1.0%</b>; yields and the dollar rose too (Reuters), 10y 4.89%. VIX 21.9 pre-market (&minus;7.7%)</span>
+      </div>
+
+      <div class="wr grp"><span class="tk7"><b>NVDA</b><i>Nvidia</i></span>
+        <span class="sp"><svg width="124" height="38" viewBox="0 0 124 38"><line class="bl" x1="2" y1="9.2" x2="122" y2="9.2"/><polyline class="ln d" points="2,9.2 7.6,9.7 13.2,12.8 18.9,16.3 24.5,30.6 30.1,3 35.7,9.8 41.3,14 47,13.2 52.6,11.7 58.2,8.9 63.8,12.3 69.4,13.1 75,21.3 80.7,26.9 86.3,27.6 91.9,25.5 97.5,30.6 103.1,29.2 108.8,31.9 114.4,35 120,32.2"/><circle class="ed d" cx="120" cy="32.2" r="2.6"/></svg><small>1m &minus;21.1%</small></span>
+        <span class="r7 px">123.28</span><span class="r7 u7">+3.4%</span><span class="r7 d7">&minus;7.2%</span><span class="r7 d7">&minus;49.3%</span>
+        <span class="tr"><s class="b">20</s><s class="b">50</s><s class="b">200</s></span>
+        <span class="rt7"><em class="bu">Buy</em><small>65 analysts</small></span>
+        <span class="tg"><div><b>$232</b><span class="w7">+88%&#9888;</span></div><span class="ub"><i class="w" style="width:88%"></i></span></span>
+        <span class="why7"><span class="dt">Wed</span><b>+3.4%</b> off a 118.25 intraday low. Pre +4.9% as chips rally before Lutnick&rsquo;s Senate hearing (CNBC). <span class="nx">MU tonight</span></span>
+      </div>
+
+      <div class="wr"><span class="tk7"><b>RKLB</b><i>Rocket Lab</i></span>
+        <span class="sp"><svg width="124" height="38" viewBox="0 0 124 38"><line class="bl" x1="2" y1="9" x2="122" y2="9"/><polyline class="ln d" points="2,9 7.6,14.1 13.2,18.4 18.9,22.9 24.5,35 30.1,25.8 35.7,33.8 41.3,31.5 47,23.1 52.6,15.7 58.2,7.2 63.8,6.4 69.4,3 75,12.1 80.7,15.3 86.3,9.5 91.9,7.5 97.5,10.5 103.1,12.3 108.8,10 114.4,9.8 120,16.8"/><circle class="ed d" cx="120" cy="16.8" r="2.6"/></svg><small>1m &minus;6.2%</small></span>
+        <span class="r7 px">53.79</span><span class="r7 d7">&minus;5.7%</span><span class="r7 d7">&minus;7.4%</span><span class="r7 d7">&minus;64.4%</span>
+        <span class="tr"><s class="b">20</s><s class="b">50</s><s class="b">200</s></span>
+        <span class="rt7"><em class="bu">Buy</em><small>22 analysts</small></span>
+        <span class="tg"><div><b>$90.3</b><span class="w7">+68%&#9888;</span></div><span class="ub"><i class="w" style="width:68%"></i></span></span>
+        <span class="why7"><span class="dt">Wed</span><b>&minus;5.7%</b> after the FCC cleared its Iridium deal, amid financing questions (Yahoo Finance). Back under 20d and 50d</span>
+      </div>
+
+      <div class="wr"><span class="tk7"><b>META</b><i>Meta Platforms</i></span>
+        <span class="sp"><svg width="124" height="38" viewBox="0 0 124 38"><line class="bl" x1="2" y1="18.4" x2="122" y2="18.4"/><polyline class="ln u" points="2,18.4 7.6,20.3 13.2,21 18.9,26.1 24.5,35 30.1,25.7 35.7,27.7 41.3,22.6 47,17.8 52.6,16.6 58.2,13 63.8,13.4 69.4,18.1 75,18.6 80.7,12.3 86.3,9.8 91.9,12.1 97.5,12.6 103.1,3 108.8,10.1 114.4,10.5 120,5.4"/><circle class="ed u" cx="120" cy="5.4" r="2.6"/></svg><small>1m +8.2%</small></span>
+        <span class="r7 px">677.91</span><span class="r7 u7">+3.1%</span><span class="r7 u7">+4.1%</span><span class="r7 d7">&minus;13.1%</span>
+        <span class="tr"><s class="a">20</s><s class="a">50</s><s class="a">200</s></span>
+        <span class="rt7"><em class="sb">Strong Buy</em><small>63 analysts</small></span>
+        <span class="tg"><div><b>$841</b><span class="u7">+24%</span></div><span class="ub"><i style="width:24%"></i></span></span>
+        <span class="why7"><span class="dt">Wed</span><b>+3.1%</b> with the tech rally (Reuters); above all 3 averages, 1-month +8.2%. Pre +1.5% (688)</span>
+      </div>
+
+      <div class="wr"><span class="tk7"><b>TSLA</b><i>Tesla</i></span>
+        <span class="sp"><svg width="124" height="38" viewBox="0 0 124 38"><line class="bl" x1="2" y1="21.2" x2="122" y2="21.2"/><polyline class="ln d" points="2,21.2 7.6,21.1 13.2,19.6 18.9,23.4 24.5,35 30.1,18.9 35.7,19.2 41.3,21.1 47,13 52.6,7.5 58.2,3.1 63.8,3.1 69.4,3 75,8.7 80.7,26 86.3,27.3 91.9,33.7 97.5,34.2 103.1,33.6 108.8,28.2 114.4,26.7 120,27.8"/><circle class="ed d" cx="120" cy="27.8" r="2.6"/></svg><small>1m &minus;4.3%</small></span>
+        <span class="r7 px">363.56</span><span class="r7 d7">&minus;0.7%</span><span class="r7 u7">+4.2%</span><span class="r7 d7">&minus;27.1%</span>
+        <span class="tr"><s class="b">20</s><s class="b">50</s><s class="b">200</s></span>
+        <span class="rt7"><em class="bu">Buy</em><small>47 analysts</small></span>
+        <span class="tg"><div><b>$407</b><span class="u7">+12%</span></div><span class="ub"><i style="width:12%"></i></span></span>
+        <span class="why7"><span class="dt">Wed</span><b>&minus;0.7%</b>; an SVP sold ~$12M of stock after an option exercise (Investing.com). Pre +2.9% (374); under all 3 averages</span>
+      </div>
+
+      <div class="wr"><span class="tk7"><b>SPCX</b><i>SpaceX &middot; IPO Jun 12</i></span>
+        <span class="sp"><svg width="124" height="38" viewBox="0 0 124 38"><line class="bl" x1="2" y1="19.2" x2="122" y2="19.2"/><polyline class="ln u" points="2,19.2 7.6,13.3 13.2,10.8 18.9,17.8 24.5,32.3 30.1,24.7 35.7,35 41.3,32.8 47,24.4 52.6,18.5 58.2,19 63.8,15.8 69.4,17.3 75,26.5 80.7,31.7 86.3,22.3 91.9,18.4 97.5,16.7 103.1,9.1 108.8,6.1 114.4,3 120,5.8"/><circle class="ed u" cx="120" cy="5.8" r="2.6"/></svg><small>1m +7.2%</small></span>
+        <span class="r7 px">147.21</span><span class="r7 d7">&minus;1.4%</span><span class="r7 u7">+6.7%</span><span class="r7 d7">&minus;34.8%</span>
+        <span class="tr"><s class="a">20</s><s class="a">50</s><s class="n" title="under 200 trading days since IPO">n/a</s></span>
+        <span class="rt7"><em class="bu">Buy</em><small>42 analysts</small></span>
+        <span class="tg"><div><b>$252</b><span class="w7">+71%&#9888;</span></div><span class="ub"><i class="w" style="width:71%"></i></span></span>
+        <span class="why7"><span class="dt">Wed</span><b>&minus;1.4%</b>, ending a 6-day win streak; Musk denied a Reuters AI-chip report (FinanceFeeds). MoffettNathanson Neutral $147</span>
+      </div>
+
+      <div class="wr grp"><span class="tk7"><b>BND</b><i>Total bond ETF</i></span>
+        <span class="sp"><svg width="124" height="38" viewBox="0 0 124 38"><line class="bl" x1="2" y1="35" x2="122" y2="35"/><polyline class="ln f" points="2,35 7.6,32.1 13.2,26.8 18.9,25.5 24.5,11.8 30.1,10.8 35.7,10.8 41.3,3 47,10.2 52.6,10.5 58.2,33.4 63.8,34.3 69.4,34.3 75,25.5 80.7,24.9 86.3,26.5 91.9,18.3 97.5,14.4 103.1,11.5 108.8,5.9 114.4,4.6 120,10.2"/><circle class="ed f" cx="120" cy="10.2" r="2.6"/></svg><small>1m +1.1% &middot; range 1.4%</small></span>
+        <span class="r7 px">71.38</span><span class="r7 d7">&minus;0.2%</span><span class="r7 u7">+0.4%</span><span class="r7 w7">&minus;5.1%</span>
+        <span class="tr"><s class="a">20</s><s class="a">50</s><s class="b">200</s></span>
+        <span class="rt7"><em class="etf">ETF</em><small>exp 0.03%</small></span>
+        <span class="tg"><span class="ey">Yield <b>4.18%</b></span></span>
+        <span class="why7"><span class="dt">Wed</span><b>&minus;0.2%</b> as yields rose, 10y 4.89% (Reuters); yields up again pre-market as oil climbs (CNBC). <span class="nx">BoE, ECB today</span></span>
+      </div>
+
+      <div class="wr"><span class="tk7"><b>SGOV</b><i>0&ndash;3 mo T-bills</i></span>
+        <span class="sp"><svg width="124" height="38" viewBox="0 0 124 38"><line class="bl" x1="2" y1="16.4" x2="122" y2="16.4"/><polyline class="ln f" points="2,16.4 7.6,15.4 13.2,14.4 18.9,13.3 24.5,10.2 30.1,10.2 35.7,8.2 41.3,6.1 47,3 52.6,3 58.2,35 63.8,32.9 69.4,30.9 75,27.8 80.7,27.8 86.3,25.7 91.9,25.7 97.5,24.7 103.1,19.5 108.8,18.5 114.4,17.5 120,16.4"/><circle class="ed f" cx="120" cy="16.4" r="2.6"/></svg><small>1m 0.0% &middot; range 0.3%</small></span>
+        <span class="r7 px">100.58</span><span class="r7 f7">0.0%</span><span class="r7 f7">+0.1%</span><span class="r7 f7">&minus;0.2%</span>
+        <span class="tr"><s class="a">20</s><s class="a">50</s><s class="a">200</s></span>
+        <span class="rt7"><em class="etf">ETF</em><small>exp 0.09%</small></span>
+        <span class="tg"><span class="ey">Yield <b>3.64%</b></span></span>
+        <span class="why7"><span class="dt">Wed</span><b>0.0%</b>; chart drop = Dec 1 ex-dividend, not a loss. <span class="nx">Claims, housing starts, Philly Fed 8:30</span></span>
+      </div>
+
+      <div class="legend7"><span><b>Trend chips:</b> green = close above that moving average, red = below</span><span><b>&#9888;</b> upside &gt; 50%: average skewed by outlier targets</span><span><b>Sparkline</b> = last 22 closes, dashed = start</span></div>
+    </div>
+
+    <div class="col">
+      <div class="panel lad">
+        <h2>Key levels &middot; S&amp;P 500 <small>Dec 16 close 6,974.08 &middot; VOO/SPX 0.09174</small></h2>
+        <svg width="446" height="96" viewBox="0 0 446 96">
+          <rect class="near" x="144.6" y="30" width="96.7" height="32" rx="3"/>
+          <line class="rail" x1="20" y1="46" x2="436" y2="46"/>
+          <line class="rung" x1="51.4" y1="32" x2="51.4" y2="60"/><line class="rung" x1="107.8" y1="32" x2="107.8" y2="60"/><line class="rung" x1="152.2" y1="32" x2="152.2" y2="60"/>
+          <line class="rung res" x1="202" y1="32" x2="202" y2="60"/><line class="rung res" x1="216.5" y1="32" x2="216.5" y2="60"/><line class="rung res" x1="263.4" y1="32" x2="263.4" y2="60"/><line class="ma" x1="294.7" y1="32" x2="294.7" y2="60"/><line class="ma" x1="378.4" y1="32" x2="378.4" y2="60"/><line class="ma" x1="417.7" y1="32" x2="417.7" y2="60"/>
+          <text class="rl" x="51" y="20" text-anchor="middle">6,668</text><text class="rl" x="104" y="20" text-anchor="middle">6,790</text><text class="rl" x="148" y="20" text-anchor="middle">6,886</text>
+          <text class="rl" x="176" y="20" text-anchor="start">6,994&middot;7,025</text><text class="rl" x="262" y="20" text-anchor="start">7,127</text><text class="rl" x="436" y="20" text-anchor="end">50d 7,460</text>
+          <text class="rs" x="295" y="76" text-anchor="middle">20d 7,194</text><text class="rs" x="378" y="76" text-anchor="middle">200d 7,375</text>
+          <path class="cur" d="M192.9 40 l-7 -12 h14 z"/><circle class="cur" cx="192.9" cy="46" r="5"/><circle class="fut" cx="234.5" cy="46" r="4"/>
+          <text class="cl" x="193" y="76" text-anchor="middle">Wed 6,974</text>
+          <g class="tk" text-anchor="middle"><text x="20" y="92">6,600</text><text x="112.4" y="92">6,800</text><text x="204.9" y="92">7,000</text><text x="297.3" y="92">7,200</text><text x="389.8" y="92">7,400</text></g>
+        </svg>
+        <div class="lt h"><span>Level</span><span>Why this level</span><span class="n7">vs close</span><span class="n7">Points</span><span class="n7">VOO equiv</span><span class="n7">Status</span></div>
+        <div class="lt"><b>7,127</b><span>Resist: Mon high</span><span class="n7">+2.19%</span><span class="n7">+153</span><span class="n7">653.82</span><span class="chip far">far</span></div>
+        <div class="lt"><b>7,025</b><span>Resist: Tue high</span><span class="n7">+0.73%</span><span class="n7">+51</span><span class="n7">644.51</span><span class="chip nr">near</span></div>
+        <div class="lt"><b>6,994</b><span>Resist: Wed high</span><span class="n7">+0.28%</span><span class="n7">+20</span><span class="n7">641.64</span><span class="chip nr">near</span></div>
+        <div class="lt"><b>6,886</b><span>Support: Wed low</span><span class="n7">&minus;1.26%</span><span class="n7">&minus;88</span><span class="n7">631.74</span><span class="chip nr">near</span></div>
+        <div class="lt"><b>6,790</b><span>Support: Apr 13 low</span><span class="n7">&minus;2.64%</span><span class="n7">&minus;184</span><span class="n7">622.94</span><span class="chip far">far</span></div>
+        <div class="lt"><b>6,668</b><span>Support: &minus;15% from high</span><span class="n7">&minus;4.39%</span><span class="n7">&minus;306</span><span class="n7">611.73</span><span class="chip far">far</span></div>
+        <div class="lnote">Hollow dot = futures-implied ~7,064 (+1.3%), above 7,025. Band &plusmn;1.5%. Wed held 6,886 (Nov 20 low 6,883); losing it opens 6,790.</div>
+      </div>
+
+      <div class="panel tl">
+        <h2>Key dates <small>next 6 weeks &middot; days from today</small></h2>
+        <svg width="446" height="34" viewBox="0 0 446 34">
+          <line class="ax7" x1="14" y1="14" x2="432" y2="14"/>
+          <circle class="td m" cx="14" cy="14" r="5"/>
+          <circle class="td" cx="22" cy="14" r="5"/>
+          <circle class="td" cx="46.2" cy="14" r="5"/>
+          <circle class="td" cx="126.5" cy="14" r="5"/>
+          <g class="tx" text-anchor="middle"><text x="2" y="31" text-anchor="start">Dec 17</text><text x="126.5" y="31">Dec 31</text><text x="247.1" y="31">Jan 15</text></g>
+        </svg>
+        <div class="kd">
+          <span>Dec 17</span><span><i class="m"></i><b>BoE</b> 7:00 &middot; <b>ECB</b> 8:15 &middot; claims, housing, Philly Fed 8:30</span><span>today</span>
+          <span>Dec 17</span><span><i class="m"></i><b>MU</b>, <b>NKE</b> earnings (after the close) &middot; BoJ overnight</span><span>today</span>
+          <span>Dec 18</span><span><i></i>Quad witching (quarterly opex)</span><span>1d</span>
+          <span>Dec 21</span><span><i></i><b>ANT</b> joins the Nasdaq-100 (before the open)</span><span>4d</span>
+          <span>Dec 31</span><span><i></i>Year-end</span><span>14d</span>
+        </div>
+      </div>
+
+      <div class="take grow">
+        <h2>Watchlist read</h2>
+        <p><u>Holding up:</u> META (+3.1%, above all 3 averages, 1m +8.2%); SPCX still above its 20d/50d despite &minus;1.4%.</p>
+        <p><u>Weakest:</u> RKLB (&minus;5.7%, back under all 3 averages); NVDA &minus;49% from its high even after +3.4%.</p>
+        <p><u>Next:</u> MU tonight and Lutnick&rsquo;s hearing for NVDA; BoE/ECB for BND/SGOV; quad witching Fri.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div>Sources: Yahoo chart API (Dec 16 closes; pre-market ~8:00 AM ET; ES Mar, VIX, averages); StockAnalysis (targets Dec 17, ETF data Dec 17); Google News RSS (Reuters, CNBC, Yahoo Finance, Investing.com, FinanceFeeds); dates checked Dec 17.</div>
+    <div>Not financial advice.</div>
+  </div>
+</div>
+
+
+<style>
+/* ---------- PAGE 2: VOICES (short-term traders + long-term voices on one page, since 2026-12-14 v2; scoped to #p2) ---------- */
+#p2 .up{color:var(--up)}#p2 .dn{color:var(--down)}#p2 .wn{color:var(--warn)}#p2 .mu{color:var(--muted)}
+#p2 .vb{flex:1;display:grid;grid-template-columns:1fr 384px;gap:14px;min-height:0}
+#p2 .vt{padding:6px 14px;display:flex;flex-direction:column;min-height:0}
+#p2 .vr{flex:1;display:grid;grid-template-columns:212px 150px 1fr 236px;gap:14px;align-items:center;border-bottom:1px solid var(--grid);min-height:0}
+#p2 .vr:last-child{border-bottom:none}
+#p2 .vr.h{flex:0 0 24px;color:var(--muted);font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid var(--line)}
+#p2 .vr.sec{flex:0 0 22px;display:block;font-size:10.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--accent);padding-top:5px;border-bottom:none;font-family:var(--headFont)}
+#p2 .who{display:flex;align-items:center;gap:10px;min-width:0}
+#p2 .av{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:0 0 36px;border:2px solid var(--line);background:var(--panel2)}
+#p2 .who b{display:block;font-size:14.5px;line-height:1.15;font-family:var(--headFont)}
+#p2 .who small{display:block;color:var(--muted);font-size:10.8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#p2 .st{display:flex;flex-direction:column;gap:6px}
+#p2 .mood{align-self:flex-start;font-size:10.3px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.terminal #p2 .mood{border-radius:2px}
+#p2 .m-bull{background:color-mix(in srgb,var(--up) 18%,transparent);color:var(--up)}
+#p2 .m-neu{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+#p2 .m-bear{background:color-mix(in srgb,var(--down) 18%,transparent);color:var(--down)}
+#p2 .gauge{position:relative;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--down),var(--warn) 50%,var(--up))}
+#p2 .gauge i{position:absolute;top:-4px;width:4px;height:14px;margin-left:-2px;border-radius:2px;background:var(--text);box-shadow:0 0 0 2px var(--panel)}
+#p2 .call{font-size:12.9px;line-height:1.36;color:var(--soft)}
+#p2 .call b{color:var(--text)}
+#p2 .mvs{font-size:11.8px;line-height:1.36;color:var(--soft)}
+#p2 .mvs b{color:var(--text)}
+#p2 .chip{display:inline-block;font-size:10.8px;font-weight:700;border-radius:6px;padding:0 6px;margin:0 3px 2px 0;background:var(--panel2);border:1px solid var(--line);font-family:var(--numFont)}
+#p2 .chip.g{color:var(--up);border-color:color-mix(in srgb,var(--up) 40%,transparent)}
+#p2 .chip.r{color:var(--down);border-color:color-mix(in srgb,var(--down) 40%,transparent)}
+#p2 .side{display:flex;flex-direction:column;gap:12px;min-height:0}
+#p2 .tally{display:flex;height:22px;border-radius:5px;overflow:hidden;gap:2px;margin:4px 0 6px;font-size:11.5px;font-weight:800;color:#05070a;font-family:var(--numFont)}
+#p2 .tally span{display:flex;align-items:center;justify-content:center}
+#p2 .tl{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+#p2 .sd{font-size:12.8px;line-height:1.42;color:var(--soft);margin-bottom:7px}#p2 .sd:last-child{margin-bottom:0}
+#p2 .sd b{color:var(--text)}
+#p2 .take p{font-size:13.2px;line-height:1.45}
+#p2 h1{font-size:28px}
+</style>
+<div class="slide" id="p2">
+  <div class="hdr">
+    <div>
+      <div class="eyebrow">Daily Market Outlook &middot; Page 2 &middot; Voices &middot; Thu Dec 17, 8:05 AM ET &middot; 12 voices, one line each &middot; source: YouTube RSS (titles + descriptions, no transcripts)</div>
+      <h1>Voices: <span>6 of 12 cautious, down from 8</span>; bears cover shorts at the Nov 20 low</h1>
+    </div>
+  </div>
+  <div class="vb">
+    <div class="panel vt">
+      <div class="vr h"><span>Who</span><span>Stance</span><span>The call, in one line</span><span>Tickers &middot; trades they stated</span></div>
+
+      <div class="vr sec">Short-term traders</div>
+      <div class="vr">
+        <div class="who"><img class="av" src="https://yt3.googleusercontent.com/nzbIk5e61jjWuKkIIY8qfi9YJmrXvD7uYTY4EkLccYmfr0pZqAGBcqnaOvEx_TCVvP8RUhEvyIw=s176-c-k-c0x00ffffff-no-rj" alt="" referrerpolicy="no-referrer"><div><b>Stock Moe</b><small>2 new, Wed &middot; full chapter lists</small></div></div>
+        <div class="st"><span class="mood m-bull">Crash = chance</span><div class="gauge"><i style="left:70%"></i></div></div>
+        <div class="call"><b>&ldquo;This crash will make millionaires.&rdquo;</b> Equal-weight S&amp;P only &minus;2.3%; after 19 of 25 bank bear markets the S&amp;P was higher a year on.</div>
+        <div class="mvs"><span class="chip g">NVDA</span><span class="chip g">QNDX</span><span class="chip r">KBW banks</span><br>Stated: owns QNDX, NVDA</div>
+      </div>
+      <div class="vr">
+        <div class="who"><img class="av" src="https://yt3.googleusercontent.com/-WVSshxJrXObjmEVHsy-eTWgfX_oNT1iFyBDiDzgXjJXTrZFas98K9cIogV0r50ILADxiG7wSQ=s176-c-k-c0x00ffffff-no-rj" alt="" referrerpolicy="no-referrer"><div><b>Financial Education</b><small>1 new, Wed night &middot; title only</small></div></div>
+        <div class="st"><span class="mood m-neu">Unclear</span><div class="gauge"><i style="left:50%"></i></div></div>
+        <div class="call"><b>&ldquo;My final warning to all investors.&rdquo;</b> Title only; the feed doesn&rsquo;t say which way. Mon&rsquo;s view: the drop is a chance.</div>
+        <div class="mvs">No tickers in the feed<br>None since Nov 25 buys</div>
+      </div>
+      <div class="vr">
+        <div class="who"><img class="av" src="https://yt3.googleusercontent.com/wRpyhQLxuuEu6I3j2PTBm5g-bUJIf8nuKEsAkKkr45IZn2km7qiSElR9lPMSWwsEvDrnnm2ZTg=s176-c-k-c0x00ffffff-no-rj" alt="" referrerpolicy="no-referrer"><div><b>Tom Sosnoff</b><small>5 clips from Wed&rsquo;s show &middot; titles</small></div></div>
+        <div class="st"><span class="mood m-bull">Buy the selloff</span><div class="gauge"><i style="left:60%"></i></div></div>
+        <div class="call"><b>&ldquo;A buying opportunity, not a bubble bursting.&rdquo;</b> Says 2027 could be the best trading year in a long time.</div>
+        <div class="mvs"><span class="chip">NVDA</span><span class="chip">NKE</span><br>&ldquo;5 trades&rdquo; clip; none named in feed</div>
+      </div>
+      <div class="vr">
+        <div class="who"><img class="av" src="https://yt3.googleusercontent.com/Q8p0U3nisUQp1xwCb3ww0ZcPteJRV-pqM4HOOHaMLFwgYtnc9ZzNQ5zyBA7muvg2GYW36kSZ=s176-c-k-c0x00ffffff-no-rj" alt="" referrerpolicy="no-referrer"><div><b>TraderTV Live</b><small>4 streams + 2 overnight &middot; titles</small></div></div>
+        <div class="st"><span class="mood m-neu">Chips bounce</span><div class="gauge"><i style="left:46%"></i></div></div>
+        <div class="call"><b>Chips ripped, Nvidia didn&rsquo;t.</b> AMD and MU +5% on a Trump-Xi export headline; MSTR sank; a death-cross warning hangs over the bounce.</div>
+        <div class="mvs"><span class="chip g">AMD</span><span class="chip g">MU</span><span class="chip r">NVDA</span><span class="chip r">MSTR</span><br>None (trades shown live only)</div>
+      </div>
+      <div class="vr">
+        <div class="who"><img class="av" src="https://yt3.googleusercontent.com/r--cOb3s-KJhVT1cdpKxR9aP9U97v6PH4-BFd5UoGe73ms0vWBfzVT4XoR3PZEIbbv-YqbI98jI=s176-c-k-c0x00ffffff-no-rj" alt="" referrerpolicy="no-referrer"><div><b>Brian Shannon</b><small>No new video since Tue Dec 15</small></div></div>
+        <div class="st"><span class="mood m-neu">Wait for proof</span><div class="gauge"><i style="left:38%"></i></div></div>
+        <div class="call"><b>Don&rsquo;t catch the bottom.</b> Last view (Dec 11): below falling averages, let price prove strength first; cheap isn&rsquo;t a signal.</div>
+        <div class="mvs">No trades disclosed</div>
+      </div>
+
+      <div class="vr sec">Long-term voices</div>
+      <div class="vr">
+        <div class="who"><img class="av" src="https://yt3.googleusercontent.com/K8ArKyY9V68hNXTvV9Tbzg2WMgOyH48-T7QmkV4Sct68oETra0imiCpwbNqrC5Bp_k3nXrxI=s176-c-k-c0x00ffffff-no-rj" alt="" referrerpolicy="no-referrer"><div><b>Steve Eisman</b><small>2 shorts, Wed &middot; 1 description</small></div></div>
+        <div class="st"><span class="mood m-bear">Rates bite</span><div class="gauge"><i style="left:30%"></i></div></div>
+        <div class="call"><b>Higher rates hit long-dated stories hardest.</b> $100 in the future is worth ~$82 at 2% but ~$61 at 5%; mortgages and cards feel it too.</div>
+        <div class="mvs">No tickers named<br>No trades named</div>
+      </div>
+      <div class="vr">
+        <div class="who"><img class="av" src="https://yt3.googleusercontent.com/cq4tU8wKdp_Y7yZIBxwAsSzecE-3VYDLkRXGo08-FuFwP_fwl7aMDTWY-_OEWGSw5iWDu-S29w=s176-c-k-c0x00ffffff-no-rj" alt="" referrerpolicy="no-referrer"><div><b>Patrick Boyle</b><small>No new video since Sat Dec 12</small></div></div>
+        <div class="st"><span class="mood m-bear">Skeptical</span><div class="gauge"><i style="left:35%"></i></div></div>
+        <div class="call"><b>&ldquo;Settled&rdquo; risks aren&rsquo;t.</b> Last view: Bitcoin fell ~30% in three days on a cryptography warning; hype is priced as certainty.</div>
+        <div class="mvs"><span class="chip r">BTC</span><br>No trades disclosed</div>
+      </div>
+      <div class="vr">
+        <div class="who"><img class="av" src="https://yt3.googleusercontent.com/vSezmVLCxI0lg3wf6K0-7ulOnHZ5GhG-a4llulOs0lvQf9dJKWR9j6JMWJHLQgu4WTYCKopw=s900-c-k-c0x00ffffff-no-rj" alt="" referrerpolicy="no-referrer"><div><b>Meet Kevin</b><small>No new video since Tue Dec 15</small></div></div>
+        <div class="st"><span class="mood m-neu">Stress = opening</span><div class="gauge"><i style="left:48%"></i></div></div>
+        <div class="call"><b>Debt blowups force selling, and that&rsquo;s the opening.</b> Last view: Icahn&rsquo;s &ldquo;doom loop&rdquo;; 10-year top in, housing near a bottom.</div>
+        <div class="mvs"><span class="chip">QQQ</span><span class="chip g">ORCL</span><span class="chip">ANT</span><span class="chip">IEP</span><br>No trades stated</div>
+      </div>
+
+      <div class="vr sec">tastylive guests &middot; the 4 most market-relevant clips since Wednesday morning</div>
+      <div class="vr">
+        <div class="who"><img class="av" src="https://yt3.googleusercontent.com/3nu35xLwNJBekJz_aEWf4aegBPwJToZD2xdRUCZHQzk11OknlUAP5Gl7_b_17HFxOOErxAU63Wo=s900-c-k-c0x00ffffff-no-rj" alt="" referrerpolicy="no-referrer"><div><b>Tim Knight</b><small>Trading Charts &middot; 3 clips, Wed</small></div></div>
+        <div class="st"><span class="mood m-bear">Bear, trimming</span><div class="gauge"><i style="left:40%"></i></div></div>
+        <div class="call"><b>&ldquo;Today may have been the bottom.&rdquo;</b> The Nov 20 low got tagged almost to the penny; he still sees a stock pickers&rsquo; market.</div>
+        <div class="mvs"><span class="chip">EFA</span><span class="chip">QQQ</span><br>Stated: covered both; still short 40, 5 new</div>
+      </div>
+      <div class="vr">
+        <div class="who"><img class="av" src="https://yt3.googleusercontent.com/3nu35xLwNJBekJz_aEWf4aegBPwJToZD2xdRUCZHQzk11OknlUAP5Gl7_b_17HFxOOErxAU63Wo=s900-c-k-c0x00ffffff-no-rj" alt="" referrerpolicy="no-referrer"><div><b>Ilya Spivak</b><small>Head of Global Macro &middot; Wed night</small></div></div>
+        <div class="st"><span class="mood m-bear">Not so fast</span><div class="gauge"><i style="left:30%"></i></div></div>
+        <div class="call"><b>The bounce meets resistance.</b> Nasdaq downtrend intact; PMI and factory output slowing; growth leans on AI.</div>
+        <div class="mvs"><span class="chip r">Gold</span><span class="chip g">Bonds</span><br>Stated: short gold, short stocks, long bonds</div>
+      </div>
+      <div class="vr">
+        <div class="who"><img class="av" src="https://yt3.googleusercontent.com/3nu35xLwNJBekJz_aEWf4aegBPwJToZD2xdRUCZHQzk11OknlUAP5Gl7_b_17HFxOOErxAU63Wo=s900-c-k-c0x00ffffff-no-rj" alt="" referrerpolicy="no-referrer"><div><b>Chris Brecher</b><small>WallStreetZen &middot; 2 clips, Wed</small></div></div>
+        <div class="st"><span class="mood m-bear">Consumer cracks</span><div class="gauge"><i style="left:38%"></i></div></div>
+        <div class="call"><b>Death crosses usually mark bottoms, but not yet.</b> Chips to credit to banks to the consumer; still waiting for the &ldquo;whoosh&rdquo;.</div>
+        <div class="mvs"><span class="chip r">AAPL</span><span class="chip r">COF</span><span class="chip r">AXP</span><br>Stated: shorting rallies in consumer names</div>
+      </div>
+      <div class="vr">
+        <div class="who"><img class="av" src="https://yt3.googleusercontent.com/3nu35xLwNJBekJz_aEWf4aegBPwJToZD2xdRUCZHQzk11OknlUAP5Gl7_b_17HFxOOErxAU63Wo=s900-c-k-c0x00ffffff-no-rj" alt="" referrerpolicy="no-referrer"><div><b>Brent Kochuba</b><small>SpotGamma &middot; 1 clip, Thu 7 AM</small></div></div>
+        <div class="st"><span class="mood m-bull">Santa rally?</span><div class="gauge"><i style="left:60%"></i></div></div>
+        <div class="call"><b>A Santa rally nobody expects.</b> Holiday vol contraction, thin liquidity and dealer hedging (JPM collar) could lift a market set up for more downside.</div>
+        <div class="mvs"><span class="chip">SPX</span><span class="chip">JPM</span><br>No trades named</div>
+      </div>
+    </div>
+
+    <div class="side">
+      <div class="panel">
+        <h2>The tally <small>12 voices</small></h2>
+        <div class="tally"><span style="flex:3;background:var(--up)">3</span><span style="flex:3;background:var(--warn)">3</span><span style="flex:6;background:var(--down)">6</span></div>
+        <div class="tl"><span>Bullish: Moe, Sosnoff, Kochuba</span><span>Middle: Jeremy, TTV, Kevin</span><span>Cautious</span></div>
+      </div>
+      <div class="panel">
+        <h2>Where they agree</h2>
+        <div class="sd"><b>The Nov 20 low held, for now.</b> Knight saw it tagged to the penny; Spivak says stocks bounced there.</div>
+        <div class="sd"><b>Debt and credit are the fault line.</b> No buyers for debt (Karsan), 8 of 10 big banks in a bear market (Moe), credit to banks to consumer (Brecher).</div>
+        <div class="sd"><b>Chips lead any bounce.</b> AMD and MU +5% (TraderTV); Vecchio wants NVDA to confirm vs AVGO and AMD.</div>
+      </div>
+      <div class="panel">
+        <h2>Where they split</h2>
+        <div class="sd"><b class="up">Bottom is in or close:</b> Sosnoff (buying chance), Moe (crash makes millionaires), Kochuba (Santa rally), Knight (maybe).</div>
+        <div class="sd"><b class="dn">Just a bear rally:</b> Spivak (Nasdaq downtrend intact), Brecher (still waiting for the whoosh), Karsan (a hedged market bleeds slowly).</div>
+      </div>
+      <div class="panel grow">
+        <h2>Trades they actually stated</h2>
+        <div class="sd"><b>Knight</b>: covered his EFA and QQQ shorts, 54 positions down to 40; sold 5 new shorts into strength; puts 13 months out. <b>Spivak</b>: flipped to short gold; short stocks, long bonds. <b>Brecher</b>: shorting rallies in consumer names. <b>Moe</b>: owns QNDX and NVDA. Nobody else named one.</div>
+        <div class="sd"><b>Also on tastylive</b> (not tallied): Karsan, &ldquo;no buyers for debt&rdquo;, the long bond&rsquo;s October peak was the real break.</div>
+      </div>
+      <div class="take">
+        <p><b>Bottom line:</b> the bears are trimming, not flipping: Knight covered at the Nov 20 low but stays short 40 names. Micron (Thu) and Friday&rsquo;s quad witching test the bounce.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>AI summaries of YouTube RSS titles + descriptions (no transcripts), Thu Dec 17 ~8 AM ET. &ldquo;Trades&rdquo; = only what they said they did. Claude, which wrote this, is made by Anthropic (ANT, in TraderTV&rsquo;s Wed stream).</span><span>General information, not financial advice.</span></div>
+</div>
+
+
+<script>
+function fit(){let s=Math.min(innerWidth/1640,innerHeight/940),y=0;if(s<.8){s=Math.min(innerWidth/1640,(innerHeight-40)/900);y=20;}document.querySelectorAll('.slide').forEach(d=>d.style.transform='translateY('+y+'px) scale('+s+')');}
+addEventListener('resize',fit);fit();
+function setTheme(t){document.body.className=t;document.querySelectorAll('.switch button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));}
+document.querySelectorAll('.switch button').forEach(b=>b.onclick=()=>{setTheme(b.dataset.t);state.t=b.dataset.t;sync();});
+const parts=location.hash.slice(1).split('/');
+const state={t:['midnight','terminal','graphite'].includes(parts[0])?parts[0]:'midnight',p:/^[2-9]$/.test(parts[1]||'')&&!!document.getElementById('p'+parts[1])?'p'+parts[1]:'p1'};
+function showPage(p){state.p=p;document.querySelectorAll('.slide').forEach(s=>s.classList.toggle('on',s.id===p));
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));sync();}
+function sync(){history.replaceState(null,'','#'+state.t+(state.p!=='p1'?'/'+state.p.slice(1):''));}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.p));
+addEventListener('keydown',e=>{const n=+state.p.slice(1);if(['ArrowRight','PageDown',' '].includes(e.key))showPage('p'+Math.min(document.querySelectorAll('.slide').length,n+1));if(['ArrowLeft','PageUp'].includes(e.key))showPage('p'+Math.max(1,n-1));});
+setTheme(state.t);showPage(state.p);
+const tip=document.getElementById('tip');
+document.querySelectorAll('.dot').forEach(c=>{
+  c.addEventListener('mouseenter',()=>{tip.innerHTML=c.dataset.t;tip.style.display='block';
+    const x=+c.getAttribute('cx'),y=+c.getAttribute('cy');
+    tip.style.left=Math.min(x+10,420)+'px';tip.style.top=(y+40)+'px';});
+  c.addEventListener('mouseleave',()=>{tip.style.display='none';});
+});
+
+</script>
+</body></html>
